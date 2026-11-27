@@ -4,7 +4,7 @@
 using namespace geode::prelude;
 
 class $modify(MyGameManager, GameManager) {
-    void GameManager::loadBackground(int index)
+    bool loadBackground(int index)
     {
         int bgID = index;
         if (bgID <= 0) bgID = 1;
@@ -24,7 +24,7 @@ class $modify(MyGameManager, GameManager) {
         }
     }
 
-    void GameManager::loadBackgroundAsync(int index)
+    void loadBackgroundAsync(int index)
     {
         int bgID = index;
         if (bgID <= 0) bgID = 1;
@@ -32,22 +32,22 @@ class $modify(MyGameManager, GameManager) {
     
         if (!m_loadingBG && bgID != m_loadedBgID)
         {
-            m_loadingBG = (void*)true;
+            m_loadingBG = true;
         
             cocos2d::CCString* str = cocos2d::CCString::createWithFormat("game_bg_%02d_001.png", bgID);
             cocos2d::CCTextureCache::sharedTextureCache()->addImageAsync(
                 str->getCString(),
                 this,
-                cocos2d::callfuncO_selector(GameManager::finishedLoadingBGAsync),
+                cocos2d::callfuncO_selector(finishedLoadingBGAsync),
                 bgID,
                 kCCTexture2DPixelFormat_RGBA8888
             );
         }
     }
 
-    void GameManager::finishedLoadingBGAsync(cocos2d::CCObject* obj)
+    void finishedLoadingBGAsync(cocos2d::CCObject* obj)
     {
-        m_loadingBG = nullptr;
+        m_loadingBG = false;
     
         if (obj && m_gameLayer)
         {
@@ -67,7 +67,7 @@ class $modify(MyGameManager, GameManager) {
         }
     }
 
-    void GameManager::loadGround(int index)
+    void loadGround(int index)
     {
         int groundID = index;
         if (groundID <= 0) groundID = 1;
@@ -100,7 +100,7 @@ class $modify(MyGameManager, GameManager) {
         }
     }
 
-    void GameManager::loadFont(int index)
+    void loadFont(int index)
     {
         int fontID = index;
         if (fontID > 72) fontID = 72;
@@ -124,7 +124,7 @@ class $modify(MyGameManager, GameManager) {
         }
     }
 
-    const char* GameManager::getFontFile(int index)
+    const char* getFontFile(int index)
     {
         int fontID = index;
         if (fontID < 0) fontID = 0;
@@ -141,7 +141,7 @@ class $modify(MyGameManager, GameManager) {
         return "bigFont.fnt";
     }
 
-    const char* GameManager::getFontTexture(int index)
+    const char* getFontTexture(int index)
     {
         int fontID = index;
         if (fontID < 0) fontID = 0;
@@ -158,7 +158,7 @@ class $modify(MyGameManager, GameManager) {
         return "bigFont.png";
     }
 
-    void GameManager::loadMiddleground(int index)
+    void loadMiddleground(int index)
     {
         int mgID = index;
         if (mgID > 6) mgID = 6;
@@ -188,7 +188,7 @@ class $modify(MyGameManager, GameManager) {
         }
     }
 
-    void GameManager::loadMiddlegroundAsync(int index)
+    void loadMiddlegroundAsync(int index)
     {
         int mgID = index;
         if (mgID <= 0) mgID = 1;
@@ -198,13 +198,13 @@ class $modify(MyGameManager, GameManager) {
         {
             m_finishedLoadingMG1 = false;
             m_finishedLoadingMG2 = false;
-            m_loadingG1 = (void*)true;
+            m_loadingG1 = true;
         
             cocos2d::CCString* str = cocos2d::CCString::createWithFormat("fg_%02d_001.png", mgID);
             cocos2d::CCTextureCache::sharedTextureCache()->addImageAsync(
                 str->getCString(),
                 this,
-                cocos2d::callfuncO_selector(GameManager::finishedLoadingMGAsync1),
+                cocos2d::callfuncO_selector(finishedLoadingMGAsync1),
                 mgID,
                 kCCTexture2DPixelFormat_RGBA8888
             );
@@ -213,34 +213,34 @@ class $modify(MyGameManager, GameManager) {
             cocos2d::CCTextureCache::sharedTextureCache()->addImageAsync(
                 str2->getCString(),
                 this,
-                cocos2d::callfuncO_selector(GameManager::finishedLoadingMGAsync2),
+                cocos2d::callfuncO_selector(finishedLoadingMGAsync2),
                 mgID,
                 kCCTexture2DPixelFormat_RGBA8888
             );
         }
     }
 
-    void GameManager::finishedLoadingMGAsync1(cocos2d::CCObject* obj)
+    void finishedLoadingMGAsync1(cocos2d::CCObject* obj)
     {
         m_finishedLoadingMG1 = true;
         if (m_finishedLoadingMG2)
         {
-            finishedLoadingMGAsync(obj->getTag());
+            GameManager::finishedLoadingMGAsync(obj->getTag());
         }
     }
 
-    void GameManager::finishedLoadingMGAsync2(cocos2d::CCObject* obj)
+    void finishedLoadingMGAsync2(cocos2d::CCObject* obj)
     {
         m_finishedLoadingMG2 = true;
         if (m_finishedLoadingMG1)
         {
-            finishedLoadingMGAsync(obj->getTag());
+            GameManager::finishedLoadingMGAsync(obj->getTag());
         }
     }
 
-    void GameManager::finishedLoadingMGAsync(int index)
+    void finishedLoadingMGAsync(int index)
     {
-        m_loadingG1 = nullptr;
+        m_loadingG1 = false;
     
         if (m_gameLayer)
         {
@@ -259,7 +259,7 @@ class $modify(MyGameManager, GameManager) {
         m_loadedMG = index;
     }
 
-    const char* GameManager::getBGTexture(int index)
+    const char* getBGTexture(int index)
     {
         int bgID = index;
         if (bgID <= 0) bgID = 1;
@@ -270,7 +270,7 @@ class $modify(MyGameManager, GameManager) {
         return str->getCString();
     }
 
-    const char* GameManager::getGTexture(int index)
+    const char* getGTexture(int index)
     {
         int groundID = index;
         if (groundID <= 0) groundID = 1;
@@ -281,7 +281,7 @@ class $modify(MyGameManager, GameManager) {
         return str->getCString();
     }
 
-    const char* GameManager::getMGTexture(int index)
+    const char* getMGTexture(int index)
     {
         int mgID = index;
         if (mgID <= 0) mgID = 1;
@@ -292,7 +292,7 @@ class $modify(MyGameManager, GameManager) {
         return str->getCString();
     }
 
-    void GameManager::loadGroundAsync(int index)
+    void loadGroundAsync(int index)
     {
         int groundID = index;
         if (groundID <= 0) groundID = 1;
@@ -300,7 +300,7 @@ class $modify(MyGameManager, GameManager) {
     
         if (!m_loadingG && groundID != m_loadedGroundID)
         {
-            m_loadingG = (void*)true;
+            m_loadingG = true;
             m_finishedLoadingG1 = false;
             m_finishedLoadingG2 = !groundHasSecondaryColor(groundID);
         
@@ -308,7 +308,7 @@ class $modify(MyGameManager, GameManager) {
             cocos2d::CCTextureCache::sharedTextureCache()->addImageAsync(
                 str->getCString(),
                 this,
-                cocos2d::callfuncO_selector(GameManager::finishedLoadingGAsync1),
+                cocos2d::callfuncO_selector(finishedLoadingGAsync1),
                 groundID,
                 kCCTexture2DPixelFormat_RGBA8888
             );
@@ -319,7 +319,7 @@ class $modify(MyGameManager, GameManager) {
                 cocos2d::CCTextureCache::sharedTextureCache()->addImageAsync(
                     str2->getCString(),
                     this,
-                    cocos2d::callfuncO_selector(GameManager::finishedLoadingGAsync2),
+                    cocos2d::callfuncO_selector(finishedLoadingGAsync2),
                     groundID,
                     kCCTexture2DPixelFormat_RGBA8888
                 );
