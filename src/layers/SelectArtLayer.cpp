@@ -27,7 +27,7 @@ class $modify(MySelectArtLayer, SelectArtLayer) {
             if (isMiddle) {
                 maxArt = 6;
             } else {
-                maxArt = 6;
+                maxArt = 11;
             }
         }
     }
