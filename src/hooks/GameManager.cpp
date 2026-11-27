@@ -8,7 +8,7 @@ class $modify(MyGameManager, GameManager) {
     {
         int bgID = index;
         if (bgID <= 0) bgID = 1;
-        else if (bgID > 127) bgID = 127;
+        else if (bgID > 191) bgID = 191;
     
         if (bgID != m_loadedBgID)
         {
@@ -28,7 +28,7 @@ class $modify(MyGameManager, GameManager) {
     {
         int bgID = index;
         if (bgID <= 0) bgID = 1;
-        else if (bgID > 127) bgID = 127;
+        else if (bgID > 191) bgID = 191;
     
         if (!m_loadingBG && bgID != m_loadedBgID)
         {
@@ -263,7 +263,7 @@ class $modify(MyGameManager, GameManager) {
     {
         int bgID = index;
         if (bgID <= 0) bgID = 1;
-        else if (bgID > 127) bgID = 127;
+        else if (bgID > 191) bgID = 191;
     
         loadBackground(bgID);
         cocos2d::CCString* str = cocos2d::CCString::createWithFormat("game_bg_%03d_001.png", bgID);
