@@ -41,9 +41,9 @@ class $modify(DialogTextAreaExt, TextArea) {
 	static inline auto ForceWidth = 0.f;
 	static TextArea* create(
 		std::string str, char const* font, float scale,
-		float width, cocos2d::CCPoint anchor, float lineHeight, bool disableColor
+		float width, cocos2d::CCPoint anchor, float lineHeight, bool disableColor, int maxEmoji
 	) {
-		return TextArea::create(str, font, scale, ForceWidth ? ForceWidth : width, anchor, lineHeight, disableColor);
+		return TextArea::create(str, font, scale, ForceWidth ? ForceWidth : width, anchor, lineHeight, disableColor, maxEmoji);
 	};
 };
 
