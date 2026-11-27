@@ -1,7 +1,15 @@
 #include <giveitaname.hpp>
 
+#if __has_include(<bao143.game-objects-factory/main.hpp>)
+#include <bao143.game-objects-factory/main.hpp>
+#else
 #include <bao143.game-objects-factory/include/main.hpp>
+#endif
+#if __has_include(<bao143.game-objects-factory/impl.hpp>)
+#include <bao143.game-objects-factory/impl.hpp>
+#else
 #include <bao143.game-objects-factory/include/impl.hpp>
+#endif
 
 // DIALOGUE TRIGGER EXTENSIONS
 
@@ -32,7 +40,7 @@ class $modify(DialogTextAnimExt, CCActionInterval) {
 class $modify(DialogTextAreaExt, TextArea) {
 	static inline auto ForceWidth = 0.f;
 	static TextArea* create(
-		gd::string str, char const* font, float scale,
+		std::string str, char const* font, float scale,
 		float width, cocos2d::CCPoint anchor, float lineHeight, bool disableColor
 	) {
 		return TextArea::create(str, font, scale, ForceWidth ? ForceWidth : width, anchor, lineHeight, disableColor);
@@ -81,7 +89,7 @@ class $modify(DialogTrigger, DialogLayer) {
 		GameObjectsFactory::registerGameObject(GameObjectsFactory::createTriggerConfig(
 			UNIQ_ID("dialog-trigger"),
 			"dialog-trigger.png",
-			[](EffectGameObject* trigger, GJBaseGameLayer* game, int p1, gd::vector<int> const* p2)
+			[](EffectGameObject* trigger, GJBaseGameLayer* game, int p1, std::vector<int> const* p2)
 			{
 				if (!trigger) return;
 				if (!game) return;
@@ -279,8 +287,6 @@ class $modify(DialogTrigger, DialogLayer) {
 
 					auto input = TextInput::create(422.f, "Dialog data string...", "chatFont.fnt");
 					input->setFilter(" !\"#$ * &'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~");
-					input->getInputNode()->m_allowedChars = " !\"#$ * &'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~";
-					input->getInputNode()->m_textLabel->setWidth(input->getContentWidth() - 28.f);
 					input->setString(data->getID());
 					input->setPositionY(174.000f);
 					input->getBGSprite()->setContentHeight(350.000f);
@@ -328,16 +334,16 @@ class $modify(DialogTrigger, DialogLayer) {
 		)->saveString(
 			[](std::string str, GameObject* object, GJBaseGameLayer* level)
 			{
-				if (!object) return gd::string(str.c_str());
-				if (!level) return gd::string(str.c_str());
+				if (!object) return std::string(str.c_str());
+				if (!level) return std::string(str.c_str());
 				if (auto data = typeinfo_cast<CCNode*>(object->getUserObject("data"_spr))) {
 					str += ",228,";
 					str += ZipUtils::base64URLEncode(data->getID().c_str()).c_str();
 				}
-				return gd::string(str.c_str());
+				return std::string(str.c_str());
 			}
 		)->objectFromVector(
-			[](GameObject* object, gd::vector<gd::string>& p0, gd::vector<void*>&, void*, bool)
+			[](GameObject* object, std::vector<std::string>& p0, std::vector<void*>&, void*, bool)
 			{
 				if (!object) return object;
 
@@ -413,7 +419,7 @@ class $modify(DialogTrigger, DialogLayer) {
 
 		if (auto a = "!activate:"; string::startsWith(text, a)) {
 			auto id = utils::numFromString<int>(string::replace(text, a, "")).unwrapOrDefault();
-			if (del->m_game) del->m_game->spawnGroup(id, false, 0, gd::vector<int>(), -1, -1);
+			if (del->m_game) del->m_game->spawnGroup(id, false, 0, std::vector<int>(), -1, -1);
 			return true;
 		}
 		if (auto a = "!toggle:"; string::startsWith(text, a)) {
@@ -488,7 +494,7 @@ class $modify(DialogTrigger, DialogLayer) {
 					group1, group2](CCNode* a, bool btn2) {
 						del->dialogClosed(nullptr);
 						if (game) game->spawnGroup(
-							btn2 ? group2 : group1, false, 0, gd::vector<int>(), -1, -1
+							btn2 ? group2 : group1, false, 0, std::vector<int>(), -1, -1
 						);
 						if (_) {
 							a->getParent()->addChild(_);

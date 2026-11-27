@@ -1,6 +1,16 @@
 #pragma once
 #include <Geode/Geode.hpp>
 #include <Geode/ui/GeodeUI.hpp>
+#include <filesystem>
+#include <unordered_set>
+#include <unordered_map>
+#include <functional>
+#if !defined(_WIN32)
+#include <cxxabi.h>
+#endif
+#if __has_include(<Geode/utils/hash.hpp>)
+#include <Geode/utils/hash.hpp>
+#endif
 using namespace geode::prelude;
 
 #if defined(__APPLE__)
@@ -61,6 +71,11 @@ public:
 	std::function<void(enumKeyCodes key)> m_keyDown = [](enumKeyCodes) {};
 	std::function<void(enumKeyCodes key)> m_keyUp = [](enumKeyCodes) {};
 };
+
+// Geode v6: Mod::getResourcesDir() returns asp::fs::Path (not std::filesystem::path)
+static inline std::string resourcesParentDirStr() {
+	return std::filesystem::path(std::string(Mod::get()->getResourcesDir().string())).parent_path().string();
+}
 
 namespace fs {
 	using namespace std::filesystem;

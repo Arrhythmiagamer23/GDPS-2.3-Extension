@@ -34,10 +34,10 @@ class $modify(CCSpriteFrameCache) {
 		else if (string::contains(plist, Mod::get()->getID())) {
 			auto path = CCFileUtils::get()->fullPathForFilename(plist, 0);
 			if (!CCFileUtils::get()->isFileExist(path)) return;
-			auto content = file::readString(path.c_str()).unwrapOrDefault();
+			auto content = file::readString(std::string(path)).unwrapOrDefault();
 			content = string::replace(content, "..", "/");
 			content = string::replace(content, std::string(Mod::get()->getID()) + "/", "");
-			file::writeStringSafe(path.c_str(), content).isOk();
+			file::writeStringSafe(std::string(path), content).isOk();
 			//fuuuck
 			removeSpriteFramesFromFile(plist);
 		}
@@ -130,7 +130,7 @@ class $modify(NodeVisitController, CCNode) {
 
 #include <Geode/modify/FMODAudioEngine.hpp>
 class $modify(FMODAudioEngineResourcesExt, FMODAudioEngine) {
-	int playEffectAdvanced(gd::string strPath, float speed, float p2, float volume, float pitch, bool fastFourierTransform, bool reverb, int startMillis, int endMillis, int fadeIn, int fadeOut, bool loopEnabled, int p12, bool override, bool p14, int p15, int uniqueID, float minInterval, int sfxGroup) {
+	int playEffectAdvanced(std::string strPath, float speed, float p2, float volume, float pitch, bool fastFourierTransform, bool reverb, int startMillis, int endMillis, int fadeIn, int fadeOut, bool loopEnabled, int p12, bool override, bool p14, int p15, int uniqueID, float minInterval, int sfxGroup) {
 		return FMODAudioEngine::playEffectAdvanced(
 			CCFileUtils::get()->fullPathForFilename(strPath.c_str(), 0).c_str(),
 			speed, p2, volume, pitch, fastFourierTransform, reverb, startMillis,
@@ -144,7 +144,7 @@ class $modify(CCFileUtilsResourcesExt, CCFileUtils) {
 	inline static std::unordered_set<std::string> s_checkedDirs;
 	inline static std::unordered_map<std::string, std::vector<std::string>> s_randomDirs;
 
-	virtual gd::string fullPathForFilename(const char* pszFileName, bool skipSuffix) {
+	virtual std::string fullPathForFilename(const char* pszFileName, bool skipSuffix) {
 
 		std::string_view fileName(pszFileName);
 
@@ -165,13 +165,13 @@ class $modify(CCFileUtilsResourcesExt, CCFileUtils) {
 				auto& searchPaths = getSearchPaths();
 				for (auto& p : searchPaths) {
 					std::string dirPath = p.c_str() + noExtName + "/";
-					auto varList = file::readDirectory(dirPath.c_str()).unwrapOrDefault();
+					auto varList = file::readDirectory(dirPath).unwrapOrDefault();
 
 					if (!varList.empty()) {
 						auto& cached = s_randomDirs[noExtName];
 						cached.reserve(varList.size());
 						for (auto& entry : varList) {
-							cached.push_back(entry.string());
+							cached.push_back(std::string(entry.string()));
 						}
 
 						log::debug("{} -> {} files", noExtName, cached.size());
@@ -305,11 +305,13 @@ class $modify(CCSpriteExt, CCSprite) {
 	static CCSprite* createWithSpriteFrameName(const char* pszName) {
 
 		static auto bruh = std::unordered_map<std::string, float>();
-		if (bruh.empty()) for (auto a : file::readDirectory(
-			Mod::get()->getResourcesDir().parent_path(), 1).unwrapOrDefault()
+		if (bruh.empty()) for (auto& entry : file::readDirectory(
+			resourcesParentDirStr(), true).unwrapOrDefault()
 			) {
-			bruh[string::pathToString(a.filename())] = utils::numFromString<float>(file::readString(
-				a.parent_path() / (string::pathToString(a.filename()) + ".sz")
+			std::filesystem::path a = std::string(entry.string());
+			auto name = a.filename().string();
+			bruh[name] = utils::numFromString<float>(file::readString(
+				(a.parent_path() / (name + ".sz")).string()
 			).unwrapOrDefault()).unwrapOrDefault();
 		}
 
@@ -394,14 +396,15 @@ class $modify(MenuLayerExt, MenuLayer) {
 		CCTexturePack xd;
 		xd.m_id = std::string(Mod::get()->getID());
 		xd.m_paths.push_back(R"(C:\Users\user95401\source\repos\REMINA\resources\)");
-		xd.m_paths.push_back(string::pathToString(Mod::get()->getResourcesDir().parent_path()).c_str());
-		xd.m_paths.push_back(string::pathToString(Mod::get()->getResourcesDir()).c_str());
+		xd.m_paths.push_back(resourcesParentDirStr().c_str());
+		xd.m_paths.push_back(std::string(Mod::get()->getResourcesDir().string()).c_str());
 		log::debug("Adding texture pack: \"{}\"", xd.m_paths[0]);
 		CCFileUtils::get()->addTexturePack(xd);
 		//add sub files
-		for (auto path : file::readDirectory(getMod()->getResourcesDir()).unwrapOrDefault()) {
-			auto str = string::pathToString(path);
-			auto name = string::pathToString(path.filename());
+		for (auto& entry : file::readDirectory(std::string(getMod()->getResourcesDir().string())).unwrapOrDefault()) {
+			std::filesystem::path path = std::string(entry.string());
+			auto str = path.string();
+			auto name = path.filename().string();
 			auto nsub = string::replace(name, "..", "/");
 			if (string::contains(str, "..")) CCFileUtils::get()->m_fullPathCache[nsub] = CCFileUtils::get()->fullPathForFilename(
 				name.c_str(), 0
