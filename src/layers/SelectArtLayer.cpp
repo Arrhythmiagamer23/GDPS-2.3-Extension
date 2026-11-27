@@ -33,7 +33,7 @@ bool SelectArtLayer::init(SelectArtType type, int index) {
         bool isMiddle = (type == SelectArtType::Middleground);
         type = SelectArtType::Background;
         if (isMiddle) {
-            maxArt = 3;
+            maxArt = 6;
         } else {
             maxArt = 6;
         }
