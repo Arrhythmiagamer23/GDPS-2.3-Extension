@@ -14,11 +14,11 @@ class $modify(MyGameManager, GameManager) {
         {
             if (m_loadedBgID > 0)
             {
-                cocos2d::CCString* str = cocos2d::CCString::createWithFormat("game_bg_%02d_001.png", m_loadedBgID);
+                cocos2d::CCString* str = cocos2d::CCString::createWithFormat("game_bg_%03d_001.png", m_loadedBgID);
                 cocos2d::CCTextureCache::sharedTextureCache()->removeTextureForKey(str->getCString());
             }
         
-            cocos2d::CCString* str = cocos2d::CCString::createWithFormat("game_bg_%02d_001.png", bgID);
+            cocos2d::CCString* str = cocos2d::CCString::createWithFormat("game_bg_%03d_001.png", bgID);
             cocos2d::CCTextureCache::sharedTextureCache()->addImage(str->getCString());
             m_loadedBgID = bgID;
         }
@@ -34,7 +34,7 @@ class $modify(MyGameManager, GameManager) {
         {
             m_loadingBG = true;
         
-            cocos2d::CCString* str = cocos2d::CCString::createWithFormat("game_bg_%02d_001.png", bgID);
+            cocos2d::CCString* str = cocos2d::CCString::createWithFormat("game_bg_%03d_001.png", bgID);
             cocos2d::CCTextureCache::sharedTextureCache()->addImageAsync(
                 str->getCString(),
                 this,
@@ -57,7 +57,7 @@ class $modify(MyGameManager, GameManager) {
     
         if (m_loadedBgID > 0)
         {
-            cocos2d::CCString* str = cocos2d::CCString::createWithFormat("game_bg_%02d_001.png", m_loadedBgID);
+            cocos2d::CCString* str = cocos2d::CCString::createWithFormat("game_bg_%03d_001.png", m_loadedBgID);
             cocos2d::CCTextureCache::sharedTextureCache()->removeTextureForKey(str->getCString());
         }
     
@@ -77,22 +77,22 @@ class $modify(MyGameManager, GameManager) {
         {
             if (m_loadedGroundID > 0)
             {
-                cocos2d::CCString* str = cocos2d::CCString::createWithFormat("groundSquare_%02d_001.png", m_loadedGroundID);
+                cocos2d::CCString* str = cocos2d::CCString::createWithFormat("groundSquare_%03d_001.png", m_loadedGroundID);
                 cocos2d::CCTextureCache::sharedTextureCache()->removeTextureForKey(str->getCString());
             
                 if (groundHasSecondaryColor(m_loadedGroundID))
                 {
-                    cocos2d::CCString* str2 = cocos2d::CCString::createWithFormat("groundSquare_%02d_2_001.png", m_loadedGroundID);
+                    cocos2d::CCString* str2 = cocos2d::CCString::createWithFormat("groundSquare_%03d_2_001.png", m_loadedGroundID);
                     cocos2d::CCTextureCache::sharedTextureCache()->removeTextureForKey(str2->getCString());
                 }
             }
         
-            cocos2d::CCString* str = cocos2d::CCString::createWithFormat("groundSquare_%02d_001.png", groundID);
+            cocos2d::CCString* str = cocos2d::CCString::createWithFormat("groundSquare_%03d_001.png", groundID);
             cocos2d::CCTextureCache::sharedTextureCache()->addImage(str->getCString());
         
             if (groundHasSecondaryColor(groundID))
             {
-                cocos2d::CCString* str2 = cocos2d::CCString::createWithFormat("groundSquare_%02d_2_001.png", groundID);
+                cocos2d::CCString* str2 = cocos2d::CCString::createWithFormat("groundSquare_%03d_2_001.png", groundID);
                 cocos2d::CCTextureCache::sharedTextureCache()->addImage(str2->getCString());
             }
         
@@ -110,13 +110,13 @@ class $modify(MyGameManager, GameManager) {
         {
             if (m_loadedFont > 0)
             {
-                cocos2d::CCString* str = cocos2d::CCString::createWithFormat("gjFont%02d.png", m_loadedFont);
+                cocos2d::CCString* str = cocos2d::CCString::createWithFormat("gjFont%03d.png", m_loadedFont);
                 cocos2d::CCTextureCache::sharedTextureCache()->removeTextureForKey(str->getCString());
             }
         
             if (fontID > 0)
             {
-                cocos2d::CCString* str = cocos2d::CCString::createWithFormat("gjFont%02d.png", fontID);
+                cocos2d::CCString* str = cocos2d::CCString::createWithFormat("gjFont%03d.png", fontID);
                 cocos2d::CCTextureCache::sharedTextureCache()->addImage(str->getCString());
             }
         
@@ -134,7 +134,7 @@ class $modify(MyGameManager, GameManager) {
     
         if (fontID > 0)
         {
-            cocos2d::CCString* str = cocos2d::CCString::createWithFormat("gjFont%02d.fnt", fontID);
+            cocos2d::CCString* str = cocos2d::CCString::createWithFormat("gjFont%03d.fnt", fontID);
             return str->getCString();
         }
     
@@ -151,7 +151,7 @@ class $modify(MyGameManager, GameManager) {
     
         if (fontID > 0)
         {
-            cocos2d::CCString* str = cocos2d::CCString::createWithFormat("gjFont%02d.png", fontID);
+            cocos2d::CCString* str = cocos2d::CCString::createWithFormat("gjFont%03d.png", fontID);
             return str->getCString();
         }
     
@@ -168,19 +168,19 @@ class $modify(MyGameManager, GameManager) {
         {
             if (m_loadedMG > 0)
             {
-                cocos2d::CCString* str = cocos2d::CCString::createWithFormat("fg_%02d_001.png", m_loadedMG);
+                cocos2d::CCString* str = cocos2d::CCString::createWithFormat("fg_%03d_001.png", m_loadedMG);
                 cocos2d::CCTextureCache::sharedTextureCache()->removeTextureForKey(str->getCString());
             
-                cocos2d::CCString* str2 = cocos2d::CCString::createWithFormat("fg_%02d_2_001.png", m_loadedMG);
+                cocos2d::CCString* str2 = cocos2d::CCString::createWithFormat("fg_%03d_2_001.png", m_loadedMG);
                 cocos2d::CCTextureCache::sharedTextureCache()->removeTextureForKey(str2->getCString());
             }
         
             if (mgID > 0)
             {
-                cocos2d::CCString* str = cocos2d::CCString::createWithFormat("fg_%02d_001.png", mgID);
+                cocos2d::CCString* str = cocos2d::CCString::createWithFormat("fg_%03d_001.png", mgID);
                 cocos2d::CCTextureCache::sharedTextureCache()->addImage(str->getCString());
             
-                cocos2d::CCString* str2 = cocos2d::CCString::createWithFormat("fg_%02d_2_001.png", mgID);
+                cocos2d::CCString* str2 = cocos2d::CCString::createWithFormat("fg_%03d_2_001.png", mgID);
                 cocos2d::CCTextureCache::sharedTextureCache()->addImage(str2->getCString());
             }
         
@@ -200,7 +200,7 @@ class $modify(MyGameManager, GameManager) {
             m_finishedLoadingMG2 = false;
             m_loadingG1 = true;
         
-            cocos2d::CCString* str = cocos2d::CCString::createWithFormat("fg_%02d_001.png", mgID);
+            cocos2d::CCString* str = cocos2d::CCString::createWithFormat("fg_%03d_001.png", mgID);
             cocos2d::CCTextureCache::sharedTextureCache()->addImageAsync(
                 str->getCString(),
                 this,
@@ -209,7 +209,7 @@ class $modify(MyGameManager, GameManager) {
                 kCCTexture2DPixelFormat_RGBA8888
             );
         
-            cocos2d::CCString* str2 = cocos2d::CCString::createWithFormat("fg_%02d_2_001.png", mgID);
+            cocos2d::CCString* str2 = cocos2d::CCString::createWithFormat("fg_%03d_2_001.png", mgID);
             cocos2d::CCTextureCache::sharedTextureCache()->addImageAsync(
                 str2->getCString(),
                 this,
@@ -249,10 +249,10 @@ class $modify(MyGameManager, GameManager) {
     
         if (m_loadedMG > 0)
         {
-            cocos2d::CCString* str = cocos2d::CCString::createWithFormat("fg_%02d_001.png", m_loadedMG);
+            cocos2d::CCString* str = cocos2d::CCString::createWithFormat("fg_%03d_001.png", m_loadedMG);
             cocos2d::CCTextureCache::sharedTextureCache()->removeTextureForKey(str->getCString());
         
-            cocos2d::CCString* str2 = cocos2d::CCString::createWithFormat("fg_%02d_2_001.png", m_loadedMG);
+            cocos2d::CCString* str2 = cocos2d::CCString::createWithFormat("fg_%03d_2_001.png", m_loadedMG);
             cocos2d::CCTextureCache::sharedTextureCache()->removeTextureForKey(str2->getCString());
         }
     
@@ -266,7 +266,7 @@ class $modify(MyGameManager, GameManager) {
         else if (bgID > 127) bgID = 127;
     
         loadBackground(bgID);
-        cocos2d::CCString* str = cocos2d::CCString::createWithFormat("game_bg_%02d_001.png", bgID);
+        cocos2d::CCString* str = cocos2d::CCString::createWithFormat("game_bg_%03d_001.png", bgID);
         return str->getCString();
     }
 
@@ -277,7 +277,7 @@ class $modify(MyGameManager, GameManager) {
         else if (groundID > 41) groundID = 41;
     
         loadGround(groundID);
-        cocos2d::CCString* str = cocos2d::CCString::createWithFormat("groundSquare_%02d_001.png", groundID);
+        cocos2d::CCString* str = cocos2d::CCString::createWithFormat("groundSquare_%03d_001.png", groundID);
         return str->getCString();
     }
 
@@ -288,7 +288,7 @@ class $modify(MyGameManager, GameManager) {
         else if (mgID > 6) mgID = 6;
     
         loadMiddleground(mgID);
-        cocos2d::CCString* str = cocos2d::CCString::createWithFormat("fg_%02d_001.png", mgID);
+        cocos2d::CCString* str = cocos2d::CCString::createWithFormat("fg_%03d_001.png", mgID);
         return str->getCString();
     }
 
@@ -304,7 +304,7 @@ class $modify(MyGameManager, GameManager) {
             m_finishedLoadingG1 = false;
             m_finishedLoadingG2 = !groundHasSecondaryColor(groundID);
         
-            cocos2d::CCString* str = cocos2d::CCString::createWithFormat("groundSquare_%02d_001.png", groundID);
+            cocos2d::CCString* str = cocos2d::CCString::createWithFormat("groundSquare_%03d_001.png", groundID);
             cocos2d::CCTextureCache::sharedTextureCache()->addImageAsync(
                 str->getCString(),
                 this,
@@ -315,7 +315,7 @@ class $modify(MyGameManager, GameManager) {
         
             if (groundHasSecondaryColor(groundID))
             {
-                cocos2d::CCString* str2 = cocos2d::CCString::createWithFormat("groundSquare_%02d_2_001.png", groundID);
+                cocos2d::CCString* str2 = cocos2d::CCString::createWithFormat("groundSquare_%03d_2_001.png", groundID);
                 cocos2d::CCTextureCache::sharedTextureCache()->addImageAsync(
                     str2->getCString(),
                     this,
