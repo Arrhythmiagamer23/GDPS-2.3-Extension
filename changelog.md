@@ -1,7 +1,10 @@
-# v2.9.2 - Hearts, Lo-Fi and Music to Relax with. (Latest)
+# v2.9.3 - Approach to 2.209 (latest)
+Fixed the soul special skin and ported the mod to 2.2091
+
+# v2.9.2 - Hearts, Lo-Fi and Music to Relax with. (Previous Update)
 Added Soul Special Skin and Song and Artist Names adapted from DeltaDash mod.
 
-# v2.9.1 - The Mistake that was meant to be fixed (Previous Update)
+# v2.9.1 - The Mistake that was meant to be fixed
 I added Mini Orb sprite because it was not included in the repository and added the orange pad.
 
 # v2.9.0 - Neon Lights and Individual player explosions
