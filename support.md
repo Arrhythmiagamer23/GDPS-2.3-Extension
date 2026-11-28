@@ -15,6 +15,7 @@ BootDark: Final Dash Orb Object Sprites.
 OmegaFalcon: Spider Dash Orb Sprite.
 iArtie: Random Portals Mod stuff ported and turned into a custom object feature.
 Asterveila: DeltaDash Stuff Adapted (Not all of them).
+Hjfod: BetterEdit color selector porting.
 
 
 ## Why is it not in the geode index?
