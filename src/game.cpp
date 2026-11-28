@@ -16,7 +16,7 @@ $on_mod(Loaded) { SetupObjects(); }
 inline void SetupObjects() {
 	static auto plrinputtrigger = GameObjectsFactory::createTriggerConfig(
 		UNIQ_ID("plr-input-crtl"), "pd-plr-input-crtl.png",
-		[](EffectGameObject* object, GJBaseGameLayer* game, int, gd::vector<int> const*) {
+		[](EffectGameObject* object, GJBaseGameLayer* game, int, std::vector<int> const*) {
 			GameOptionsTrigger* options = typeinfo_cast<GameOptionsTrigger*>(object);
 			if (!options) return log::error("options object cast == {} from {}", options, object);
 			//option assignments
@@ -85,7 +85,7 @@ inline void SetupObjects() {
 
 	static GameObjectsFactory::GameObjectConfig* svcondtrigger = GameObjectsFactory::createTriggerConfig(
 		UNIQ_ID("pd-sv-cond-toggle"), "edit_eItemCompBtn_001.png",
-		[](EffectGameObject* object, GJBaseGameLayer* game, int p0, gd::vector<int> const* p1) {
+		[](EffectGameObject* object, GJBaseGameLayer* game, int p0, ::vector<int> const* p1) {
 			if (!object) return;
 			if (!game) return;
 
@@ -212,8 +212,8 @@ inline void SetupObjects() {
 	)->saveString(
 		[](std::string str, GameObject* object, GJBaseGameLayer* level)
 		{
-			if (!object) return gd::string(str.c_str());
-			if (!level) return gd::string(str.c_str());
+			if (!object) return std::string(str.c_str());
+			if (!level) return std::string(str.c_str());
 			object->m_objectID = svcondtrigger->m_refObjectID;
 			str = string::replace(
 				object->getSaveString(level).c_str(),
@@ -225,10 +225,10 @@ inline void SetupObjects() {
 				str += ",228,";
 				str += ZipUtils::base64URLEncode(data->getID().c_str()).c_str();
 			}
-			return gd::string(str.c_str());
+			return std::string(str.c_str());
 		}
 	)->objectFromVector(
-		[](GameObject* object, gd::vector<gd::string>& p0, gd::vector<void*>&, void*, bool)
+		[](GameObject* object, std::vector<std::string>& p0, std::vector<void*>&, void*, bool)
 		{
 			if (!object) return object;
 			auto data = typeinfo_cast<CCNode*>(object->getUserObject("data"_spr));
@@ -294,7 +294,7 @@ inline void SetupObjects() {
 
 	GameObjectsFactory::createTriggerConfig(UNIQ_ID("plr-tw-upd"), "plr-tw-upd.png")
 		->refID(1935)->insertIndex((12 * 5) + 5)->triggerObject(
-			[](EffectGameObject* ob, GJBaseGameLayer* g, int, gd::vector<int> const*) {
+			[](EffectGameObject* ob, GJBaseGameLayer* g, int, std::vector<int> const*) {
 				auto id = ob->m_objectID;
 				ob->m_objectID = 1935;
 				auto sVal = string::split(ob->getSaveString(g), ",120,")[1];
@@ -319,7 +319,7 @@ inline void SetupObjects() {
 
 	GameObjectsFactory::createTriggerConfig(UNIQ_ID("plr-tw-rot"), "plr-tw-rot.png")
 		->refID(1935)->insertIndex((12 * 5) + 5)->triggerObject(
-			[](EffectGameObject* ob, GJBaseGameLayer* g, int, gd::vector<int> const*) {
+			[](EffectGameObject* ob, GJBaseGameLayer* g, int, std::vector<int> const*) {
 				auto id = ob->m_objectID;
 				ob->m_objectID = 1935;
 				auto sVal = string::split(ob->getSaveString(g), ",120,")[1];
@@ -344,7 +344,7 @@ inline void SetupObjects() {
 
 	GameObjectsFactory::createTriggerConfig(
 		UNIQ_ID("openURL"), "openURL.png",
-		[](EffectGameObject* trigger, GJBaseGameLayer* game, int p1, gd::vector<int> const* p2)
+		[](EffectGameObject* trigger, GJBaseGameLayer* game, int p1, std::vector<int> const* p2)
 		{
 			auto xd = MDTextArea::create(fmt::format(
 				"[{0}]({0})", trigger->m_particleString.c_str()
@@ -364,8 +364,8 @@ inline void SetupObjects() {
 				//inf->setVisible(false);
 				inf->m_description = ""
 					"Links have some special protocols!" "\n"
-					"Use <cg>user:{accountID}</c> to link to a GD account;" "\n"
-					"<cg>level:{id}</c> to link to a GD level and" "\n"
+					"Use <cg>user:{accountID}</c> to link to a std account;" "\n"
+					"<cg>level:{id}</c> to link to a std level and" "\n"
 					"<cg>mod:{id}</c> to link to another Geode mod." "\n"
 					"Or a external link from the internet." "\n"
 					"But, the one rule you should follow for safety for everyone," "\n"
@@ -394,7 +394,7 @@ inline void SetupObjects() {
 			return str;
 		}
 	)->objectFromVector(
-		[](GameObject* object, gd::vector<gd::string>& p0, gd::vector<void*>&, void*, bool)
+		[](GameObject* object, std::vector<std::string>& p0, std::vector<void*>&, void*, bool)
 		{
 			object->m_particleString = ZipUtils::base64URLDecode(p0[228]).c_str();
 			return object;
@@ -403,7 +403,7 @@ inline void SetupObjects() {
 
 	GameObjectsFactory::createTriggerConfig(
 		UNIQ_ID("plr-normal-mode"), "plr-normal-mode.png",
-		[](EffectGameObject* trigger, GJBaseGameLayer* game, int p1, gd::vector<int> const* p2)
+		[](EffectGameObject* trigger, GJBaseGameLayer* game, int p1, std::vector<int> const* p2)
 		{
 			if (!game) return;
 			if (auto a = game->m_uiLayer) a->togglePlatformerMode(false);
@@ -414,7 +414,7 @@ inline void SetupObjects() {
 
 	GameObjectsFactory::createTriggerConfig(
 		UNIQ_ID("plr-platformer-mode"), "plr-platformer-mode.png",
-		[](EffectGameObject* trigger, GJBaseGameLayer* game, int p1, gd::vector<int> const* p2)
+		[](EffectGameObject* trigger, GJBaseGameLayer* game, int p1, std::vector<int> const* p2)
 		{
 			if (!game) return;
 			if (auto a = game->m_uiLayer) a->togglePlatformerMode(true);
@@ -425,7 +425,7 @@ inline void SetupObjects() {
 
 	GameObjectsFactory::createTriggerConfig(
 		UNIQ_ID("plr-spider-teleport"), "plr-spider-teleport.png",
-		[](EffectGameObject* trigger, GJBaseGameLayer* game, int p1, gd::vector<int> const* p2)
+		[](EffectGameObject* trigger, GJBaseGameLayer* game, int p1, std::vector<int> const* p2)
 		{
 			if (!game) return;
 			if (auto a = game->m_player1) a->spiderTestJump(true);
@@ -435,7 +435,7 @@ inline void SetupObjects() {
 
 	GameObjectsFactory::createTriggerConfig(
 		UNIQ_ID("plr-ship-mode"), "plr-ship-mode.png",
-		[](EffectGameObject* trigger, GJBaseGameLayer* game, int p1, gd::vector<int> const* p2)
+		[](EffectGameObject* trigger, GJBaseGameLayer* game, int p1, std::vector<int> const* p2)
 		{
 			if (!game) return;
 			if (auto a = game->m_player1) a->toggleFlyMode(true, false);
@@ -445,7 +445,7 @@ inline void SetupObjects() {
 
 	GameObjectsFactory::createTriggerConfig(
 		UNIQ_ID("plr-ball-mode"), "plr-ball-mode.png",
-		[](EffectGameObject* trigger, GJBaseGameLayer* game, int p1, gd::vector<int> const* p2)
+		[](EffectGameObject* trigger, GJBaseGameLayer* game, int p1, std::vector<int> const* p2)
 		{
 			if (!game) return;
 			if (auto a = game->m_player1) a->toggleRollMode(true, false);
@@ -455,7 +455,7 @@ inline void SetupObjects() {
 
 	GameObjectsFactory::createTriggerConfig(
 		UNIQ_ID("plr-ufo-mode"), "plr-ufo-mode.png",
-		[](EffectGameObject* trigger, GJBaseGameLayer* game, int p1, gd::vector<int> const* p2)
+		[](EffectGameObject* trigger, GJBaseGameLayer* game, int p1, std::vector<int> const* p2)
 		{
 			if (!game) return;
 			if (auto a = game->m_player1) a->toggleBirdMode(true, false);
@@ -465,7 +465,7 @@ inline void SetupObjects() {
 
 	GameObjectsFactory::createTriggerConfig(
 		UNIQ_ID("plr-wave-mode"), "plr-wave-mode.png",
-		[](EffectGameObject* trigger, GJBaseGameLayer* game, int p1, gd::vector<int> const* p2)
+		[](EffectGameObject* trigger, GJBaseGameLayer* game, int p1, std::vector<int> const* p2)
 		{
 			if (!game) return;
 			if (auto a = game->m_player1) a->toggleDartMode(true, false);
@@ -475,7 +475,7 @@ inline void SetupObjects() {
 
 	GameObjectsFactory::createTriggerConfig(
 		UNIQ_ID("plr-robot-mode"), "plr-robot-mode.png",
-		[](EffectGameObject* trigger, GJBaseGameLayer* game, int p1, gd::vector<int> const* p2)
+		[](EffectGameObject* trigger, GJBaseGameLayer* game, int p1, std::vector<int> const* p2)
 		{
 			if (!game) return;
 			if (auto a = game->m_player1) a->toggleRobotMode(true, false);
@@ -485,7 +485,7 @@ inline void SetupObjects() {
 
 	GameObjectsFactory::createTriggerConfig(
 		UNIQ_ID("plr-spider-mode"), "plr-spider-mode.png",
-		[](EffectGameObject* trigger, GJBaseGameLayer* game, int p1, gd::vector<int> const* p2)
+		[](EffectGameObject* trigger, GJBaseGameLayer* game, int p1, std::vector<int> const* p2)
 		{
 			if (!game) return;
 			if (auto a = game->m_player1) a->toggleSpiderMode(true, false);
@@ -495,7 +495,7 @@ inline void SetupObjects() {
 
 	GameObjectsFactory::createTriggerConfig(
 		UNIQ_ID("plr-swing-mode"), "plr-swing-mode.png",
-		[](EffectGameObject* trigger, GJBaseGameLayer* game, int p1, gd::vector<int> const* p2)
+		[](EffectGameObject* trigger, GJBaseGameLayer* game, int p1, std::vector<int> const* p2)
 		{
 			if (!game) return;
 			if (auto a = game->m_player1) a->toggleSwingMode(true, false);
@@ -505,7 +505,7 @@ inline void SetupObjects() {
 
 	GameObjectsFactory::createTriggerConfig(
 		UNIQ_ID("plr-mini-size"), "plr-mini-size.png",
-		[](EffectGameObject* trigger, GJBaseGameLayer* game, int p1, gd::vector<int> const* p2)
+		[](EffectGameObject* trigger, GJBaseGameLayer* game, int p1, std::vector<int> const* p2)
 		{
 			if (!game) return;
 			if (auto a = game->m_player1) a->togglePlayerScale(a->m_vehicleSize != 0.6f, true);
@@ -515,7 +515,7 @@ inline void SetupObjects() {
 
 	GameObjectsFactory::createTriggerConfig(
 		UNIQ_ID("plr-fakecrash"), "plr-fakecrash.png",
-		[](EffectGameObject* trigger, GJBaseGameLayer* game, int p1, gd::vector<int> const* p2)
+		[](EffectGameObject* trigger, GJBaseGameLayer* game, int p1, std::vector<int> const* p2)
 		{
 			if (!game) return;
 			if (auto a = game->m_player1) a->playDeathEffect();
@@ -525,7 +525,7 @@ inline void SetupObjects() {
 
 	GameObjectsFactory::createTriggerConfig(
 		UNIQ_ID("plr-fakecrash-p1"), "plr-fakecrash-player1.png",
-		[](EffectGameObject* trigger, GJBaseGameLayer* game, int p1, gd::vector<int> const* p2)
+		[](EffectGameObject* trigger, GJBaseGameLayer* game, int p1, std::vector<int> const* p2)
 		{
 			if (!game) return;
 			if (auto a = game->m_player1) a->playDeathEffect();
@@ -534,7 +534,7 @@ inline void SetupObjects() {
 
 	GameObjectsFactory::createTriggerConfig(
 		UNIQ_ID("plr-fakecrash-p2"), "plr-fakecrash-player2.png",
-		[](EffectGameObject* trigger, GJBaseGameLayer* game, int p1, gd::vector<int> const* p2)
+		[](EffectGameObject* trigger, GJBaseGameLayer* game, int p1, std::vector<int> const* p2)
 		{
 			if (!game) return;
 			if (auto a = game->m_player2) a->playDeathEffect();
@@ -543,7 +543,7 @@ inline void SetupObjects() {
 
 	GameObjectsFactory::createTriggerConfig(
 		UNIQ_ID("plr-speed2"), "plr-speed-normal.png",
-		[](EffectGameObject* trigger, GJBaseGameLayer* game, int p1, gd::vector<int> const* p2)
+		[](EffectGameObject* trigger, GJBaseGameLayer* game, int p1, std::vector<int> const* p2)
 		{
 			if (!game) return;
 			if (auto a = game->m_player1) a->m_playerSpeed = 0.9f;
@@ -553,7 +553,7 @@ inline void SetupObjects() {
 
 	GameObjectsFactory::createTriggerConfig(
 		UNIQ_ID("plr-speed-slow"), "plr-speed-slow.png",
-		[](EffectGameObject* trigger, GJBaseGameLayer* game, int p1, gd::vector<int> const* p2)
+		[](EffectGameObject* trigger, GJBaseGameLayer* game, int p1, std::vector<int> const* p2)
 		{
 			if (!game) return;
 			if (auto a = game->m_player1) a->m_playerSpeed = 0.7f;
@@ -563,7 +563,7 @@ inline void SetupObjects() {
 
 	GameObjectsFactory::createTriggerConfig(
 		UNIQ_ID("plr-speed-superslow"), "plr-speed-superslow.png",
-		[](EffectGameObject* trigger, GJBaseGameLayer* game, int p1, gd::vector<int> const* p2)
+		[](EffectGameObject* trigger, GJBaseGameLayer* game, int p1, std::vector<int> const* p2)
 		{
 			if (!game) return;
 			if (auto a = game->m_player1) a->m_playerSpeed = 0.5f;
@@ -573,7 +573,7 @@ inline void SetupObjects() {
 
 	GameObjectsFactory::createTriggerConfig(
 		UNIQ_ID("plr-speed-double"), "plr-speed-double.png",
-		[](EffectGameObject* trigger, GJBaseGameLayer* game, int p1, gd::vector<int> const* p2)
+		[](EffectGameObject* trigger, GJBaseGameLayer* game, int p1, std::vector<int> const* p2)
 		{
 			if (!game) return;
 			if (auto a = game->m_player1) a->m_playerSpeed = 1.1f;
@@ -583,7 +583,7 @@ inline void SetupObjects() {
 
 	GameObjectsFactory::createTriggerConfig(
 		UNIQ_ID("plr-speed-triple"), "plr-speed-triple.png",
-		[](EffectGameObject* trigger, GJBaseGameLayer* game, int p1, gd::vector<int> const* p2)
+		[](EffectGameObject* trigger, GJBaseGameLayer* game, int p1, std::vector<int> const* p2)
 		{
 			if (!game) return;
 			if (auto a = game->m_player1) a->m_playerSpeed = 1.3f;
@@ -593,7 +593,7 @@ inline void SetupObjects() {
 
 	GameObjectsFactory::createTriggerConfig(
 		UNIQ_ID("plr-speed-quadruple"), "plr-speed-quadruple.png",
-		[](EffectGameObject* trigger, GJBaseGameLayer* game, int p1, gd::vector<int> const* p2)
+		[](EffectGameObject* trigger, GJBaseGameLayer* game, int p1, std::vector<int> const* p2)
 		{
 			if (!game) return;
 			if (auto a = game->m_player1) a->m_playerSpeed = 1.6f;
@@ -603,7 +603,7 @@ inline void SetupObjects() {
 
 	GameObjectsFactory::createTriggerConfig(
 		UNIQ_ID("plr-speed-quintuple"), "plr-speed-quintuple.png",
-		[](EffectGameObject* trigger, GJBaseGameLayer* game, int p1, gd::vector<int> const* p2)
+		[](EffectGameObject* trigger, GJBaseGameLayer* game, int p1, std::vector<int> const* p2)
 		{
 			if (!game) return;
 			if (auto a = game->m_player1) a->m_playerSpeed = 2.0f;
@@ -613,7 +613,7 @@ inline void SetupObjects() {
 
 	GameObjectsFactory::createTriggerConfig(
 		UNIQ_ID("plr-speed-six"), "plr-speed-six.png",
-		[](EffectGameObject* trigger, GJBaseGameLayer* game, int p1, gd::vector<int> const* p2)
+		[](EffectGameObject* trigger, GJBaseGameLayer* game, int p1, std::vector<int> const* p2)
 		{
 			if (!game) return;
 			if (auto a = game->m_player1) a->m_playerSpeed = 2.4f;
@@ -623,7 +623,7 @@ inline void SetupObjects() {
 
 	GameObjectsFactory::createTriggerConfig(
 		UNIQ_ID("plr-speed-pause"), "plr-speed-pause.png",
-		[](EffectGameObject* trigger, GJBaseGameLayer* game, int p1, gd::vector<int> const* p2)
+		[](EffectGameObject* trigger, GJBaseGameLayer* game, int p1, std::vector<int> const* p2)
 		{
 			if (!game) return;
 			if (auto a = game->m_player1) a->m_playerSpeed = 0.0f;
@@ -633,7 +633,7 @@ inline void SetupObjects() {
 
 	GameObjectsFactory::createTriggerConfig(
 		UNIQ_ID("DashTrigger"), "dashTrigger.png",
-		[](EffectGameObject* trigger, GJBaseGameLayer* game, int p1, gd::vector<int> const* p2)
+		[](EffectGameObject* trigger, GJBaseGameLayer* game, int p1, std::vector<int> const* p2)
 		{
 			if (!game) return;
 			if (auto a = game->m_player1) a->m_isDashing = true;
@@ -643,7 +643,7 @@ inline void SetupObjects() {
 
 	GameObjectsFactory::createTriggerConfig(
 		UNIQ_ID("ReverseDir"), "ReverseDir.png",
-		[](EffectGameObject* trigger, GJBaseGameLayer* game, int p1, gd::vector<int> const* p2)
+		[](EffectGameObject* trigger, GJBaseGameLayer* game, int p1, std::vector<int> const* p2)
 		{
 			if (!game) return;
 			if (auto a = game->m_player1) a->doReversePlayer(!a->m_isFlipX);
@@ -1635,7 +1635,7 @@ inline void SetupObjects() {
 
 	GameObjectsFactory::createTriggerConfig(
 		UNIQ_ID("custom-shader"), "edit_eShaderCustomBtn_001.png",
-		[](EffectGameObject* trigger, GJBaseGameLayer* game, int p1, gd::vector<int> const* p2)
+		[](EffectGameObject* trigger, GJBaseGameLayer* game, int p1, std::vector<int> const* p2)
 		{
 			auto url = trigger->m_particleString.c_str();
 			Ref program = CCShaderCache::sharedShaderCache()->programForKey(url);
@@ -1687,7 +1687,7 @@ inline void SetupObjects() {
 			return str;
 		}
 	)->objectFromVector(
-		[](GameObject* object, gd::vector<gd::string>& p0, gd::vector<void*>&, void*, bool)
+		[](GameObject* object, std::vector<std::string>& p0, std::vector<void*>&, void*, bool)
 		{
 			object->m_particleString = ZipUtils::base64URLDecode(p0[228]).c_str();
 			return object;
@@ -1875,7 +1875,7 @@ class $modify(MenuItemGameObject, EffectGameObject) {
 				return str;
 			}
 		)->objectFromVector(
-			[](GameObject* object, gd::vector<gd::string>& p0, gd::vector<void*>& p1, GJBaseGameLayer* p2, bool p3)
+			[](GameObject* object, std::vector<std::string>& p0, std::vector<void*>& p1, GJBaseGameLayer* p2, bool p3)
 			{
 				auto parsed = matjson::parse(
 					ZipUtils::base64URLDecode(p0[228].c_str()).c_str()
@@ -1917,16 +1917,16 @@ class $modify(MenuItemGameObject, EffectGameObject) {
 
 				Ref item = CCMenuItem::create();
 				if (item) {
-					typedef gd::vector<int> xd;
-					//virtual void spawnGroup(int group, bool ordered, double delay, gd::vector<int> const& remapKeys, int triggerID, int controlID);
+					typedef std::vector<int> xd;
+					//virtual void spawnGroup(int group, bool ordered, double delay, std::vector<int> const& remapKeys, int triggerID, int controlID);
 					item->onActivate([game = Ref(GameManager::get()->m_gameLayer), data = Ref(MenuItemObjectData(object))] {
-						if (game) game->spawnGroup(data->get("activate").asInt().unwrapOr(0), false, 0, gd::vector<int>(), -1, -1);
+						if (game) game->spawnGroup(data->get("activate").asInt().unwrapOr(0), false, 0, std::vector<int>(), -1, -1);
 						});
 					item->onSelected([game = Ref(GameManager::get()->m_gameLayer), data = Ref(MenuItemObjectData(object))] {
-						if (game) game->spawnGroup(data->get("selected").asInt().unwrapOr(0), false, 0, gd::vector<int>(), -1, -1);
+						if (game) game->spawnGroup(data->get("selected").asInt().unwrapOr(0), false, 0, std::vector<int>(), -1, -1);
 						});
 					item->onUnselected([game = Ref(GameManager::get()->m_gameLayer), data = Ref(MenuItemObjectData(object))] {
-						if (game) game->spawnGroup(data->get("unselected").asInt().unwrapOr(0), false, 0, gd::vector<int>(), -1, -1);
+						if (game) game->spawnGroup(data->get("unselected").asInt().unwrapOr(0), false, 0, std::vector<int>(), -1, -1);
 						});
 					item->setUserObject("menu-item-object", object);
 					item->setTag(uid);
@@ -2006,7 +2006,7 @@ class $modify(EventsExt, GJBaseGameLayer) {
 	inline static int CollisionBottom = _s + 6;
 	inline static int CollisionLeft = _s + 7;
 	inline static int CollisionRight = _s + 8;
-	static gd::string gameEventToString(GJGameEvent event) {
+	static std::string gameEventToString(GJGameEvent event) {
 		auto id = (int)event;
 		if (id == OnForce) return "NO IMPL'// On Force";
 		if (id == OnSpeedModifer) return "NO IMPL'//On Speed Modifer";
@@ -2022,10 +2022,10 @@ class $modify(EventsExt, GJBaseGameLayer) {
 
 #include <Geode/modify/SelectEventLayer.hpp>
 class $modify(SelectEventLayerKeysExt, SelectEventLayer) {
-	void addToggle(int id, gd::string info) {
+	void addToggle(int id, std::string info) {
 		SelectEventLayer::addToggle(id, info);
 		if (id != 78) return;
-		//wth... static gd::string GJBaseGameLayer::gameEventToString(GJGameEvent event);
+		//wth... static std::string GJBaseGameLayer::gameEventToString(GJGameEvent event);
 		SelectEventLayer::addToggle(EventsExt::OnForce, "Activate a group when touching a force block");
 		SelectEventLayer::addToggle(EventsExt::OnSpeedModifer, "Activate a group when touching any speed modifer");
 		SelectEventLayer::addToggle(EventsExt::OnInverted, "Activate a group when camera is reverted");
@@ -2035,7 +2035,7 @@ class $modify(SelectEventLayerKeysExt, SelectEventLayer) {
 		SelectEventLayer::addToggle(EventsExt::CollisionLeft, "Activate a group when player update collision in left direction");
 		SelectEventLayer::addToggle(EventsExt::CollisionRight, "Activate a group when player update collision in right direction");
 	}
-	bool init(SetupEventLinkPopup * p0, gd::set<int>&p1) {
+	bool init(SetupEventLinkPopup * p0, std::set<int>&p1) {
 		if (!SelectEventLayer::init(p0, p1)) return false;
 
 		auto keyEventsExpandBtn = CCMenuItemExt::createToggler(
@@ -2168,7 +2168,7 @@ class $modify(EffectGameObjectExt, EffectGameObject) {
 	void triggerActivated(float p0) {
 		EffectGameObject::triggerActivated(p0);
 	}
-	void triggerObject(GJBaseGameLayer * p0, int p1, gd::vector<int> const* p2) {
+	void triggerObject(GJBaseGameLayer * p0, int p1, std::vector<int> const* p2) {
 		if (m_objectID == 1613 or m_objectID == 1612) {
 			if (m_hasNoEffects) {
 				//show fully
@@ -2389,11 +2389,11 @@ class $modify(TextGameObjectImageExt, TextGameObject) {
 		}
 		return obj;
 	}
-	void customObjectSetup(gd::vector<gd::string>&p0, gd::vector<void*>&p1) {
+	void customObjectSetup(std::vector<std::string>&p0, std::vector<void*>&p1) {
 		TextGameObject::customObjectSetup(p0, p1);
 		trySetupCustomSprite();
 	}
-	void updateTextObject(gd::string p0, bool p1) {
+	void updateTextObject(std::string p0, bool p1) {
 		if (auto editor = GameManager::get()->m_levelEditorLayer) {
 			if (auto ui = editor->m_editorUI)
 				if (Ref sel = typeinfo_cast<TextGameObject*>(
