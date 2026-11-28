@@ -20,7 +20,7 @@ class $modify(SongLabelPlayLayer, PlayLayer) {
 
         if (Mod::get()->getSettingValue<bool>("songlabel-showartist")) {
             if (songInfo) {
-                songName = fmt::format("♪~ {} - {}", songInfo->m_artistName, songInfo->m_songName);
+                songName = fmt::format("♪~ {} by {}", songInfo->m_songName, songInfo->m_artistName);
             } else {
                 songName = fmt::format("♪~ {}", m_level->getSongName());
                 log::error("couldn't find song info! can't show the artist name :(");
