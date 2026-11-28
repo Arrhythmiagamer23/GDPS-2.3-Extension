@@ -1633,6 +1633,16 @@ inline void SetupObjects() {
 
 	GameObjectsFactory::createDecorationObjectConfig(UNIQ_ID("rainbowChocolate"), "RainbowChocolate.png")->customSetup([](auto a) { a->m_addToNodeContainer = true; })->registerMe();
 
+	GameObjectsFactory::createDecorationObjectConfig(UNIQ_ID("symbol_213"), "particle_213_001.png")->tab(9)->customSetup([](auto a) { a->m_addToNodeContainer = true; })->registerMe();
+	GameObjectsFactory::createDecorationObjectConfig(UNIQ_ID("symbol_214"), "particle_214_001.png")->tab(9)->customSetup([](auto a) { a->m_addToNodeContainer = true; })->registerMe();
+	GameObjectsFactory::createDecorationObjectConfig(UNIQ_ID("symbol_215"), "particle_215_001.png")->tab(9)->customSetup([](auto a) { a->m_addToNodeContainer = true; })->registerMe();
+	GameObjectsFactory::createDecorationObjectConfig(UNIQ_ID("symbol_216"), "particle_216_001.png")->tab(9)->customSetup([](auto a) { a->m_addToNodeContainer = true; })->registerMe();
+	GameObjectsFactory::createDecorationObjectConfig(UNIQ_ID("symbol_217"), "particle_217_001.png")->tab(9)->customSetup([](auto a) { a->m_addToNodeContainer = true; })->registerMe();
+	GameObjectsFactory::createDecorationObjectConfig(UNIQ_ID("symbol_218"), "particle_218_001.png")->tab(9)->customSetup([](auto a) { a->m_addToNodeContainer = true; })->registerMe();
+	GameObjectsFactory::createDecorationObjectConfig(UNIQ_ID("symbol_219"), "particle_219_001.png")->tab(9)->customSetup([](auto a) { a->m_addToNodeContainer = true; })->registerMe();
+	GameObjectsFactory::createDecorationObjectConfig(UNIQ_ID("symbol_220"), "particle_220_001.png")->tab(9)->customSetup([](auto a) { a->m_addToNodeContainer = true; })->registerMe();
+	GameObjectsFactory::createDecorationObjectConfig(UNIQ_ID("symbol_221"), "particle_221_001.png")->tab(9)->customSetup([](auto a) { a->m_addToNodeContainer = true; })->registerMe();
+
 	GameObjectsFactory::createTriggerConfig(
 		UNIQ_ID("custom-shader"), "edit_eShaderCustomBtn_001.png",
 		[](EffectGameObject* trigger, GJBaseGameLayer* game, int p1, std::vector<int> const* p2)
