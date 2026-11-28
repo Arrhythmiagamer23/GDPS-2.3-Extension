@@ -25,8 +25,8 @@ inline void SetupObjects() {
 	static auto plrinputtrigger = GameObjectsFactory::createTriggerConfig(
 		UNIQ_ID("plr-input-crtl"), "pd-plr-input-crtl.png",
 		[](EffectGameObject* object, GJBaseGameLayer* game, int, std::vector<int> const*) {
-			GameOptionsTrigger* options = typeinfo_cast<GameOptionsTrigger*>(object);
-			if (!options) return log::error("options object cast == {} from {}", options, object);
+			GameOptionsTrigger* options = castByClassName<GameOptionsTrigger>(object, "GameOptionsTrigger");
+			if (!options) return log::error("options object cast == {} from {}", (void*)options, object);
 			//option assignments
 			typedef GameOptionsSetting Is;
 			auto player = options->m_streakAdditive;
@@ -52,8 +52,8 @@ inline void SetupObjects() {
 			queueInMainThread(
 				[a = Ref(a), aa = Ref(aa)] {
 					if (!CCScene::get()) return log::error("CCScene::get() == {}", CCScene::get());
-					auto popup = CCScene::get()->getChildByType<SetupOptionsTriggerPopup>(0);
-					if (!popup) return log::error("popup == {}", popup);
+					auto popup = findChildByClassName<SetupOptionsTriggerPopup>(CCScene::get(), "SetupOptionsTriggerPopup");
+					if (!popup) return log::error("popup == {}", (void*)popup);
 					auto object = typeinfo_cast<EffectGameObject*>(aa.data());
 					if (!object) return log::error("object == {} ({})", object, aa);
 
@@ -117,8 +117,8 @@ inline void SetupObjects() {
 			queueInMainThread(
 				[a = Ref(a), aa = Ref(aa)] {
 					if (!CCScene::get()) return log::error("CCScene::get() == {}", CCScene::get());
-					auto popup = CCScene::get()->getChildByType<SetupObjectTogglePopup>(0);
-					if (!popup) return log::error("popup == {}", popup);
+					auto popup = findChildByClassName<SetupObjectTogglePopup>(CCScene::get(), "SetupObjectTogglePopup");
+					if (!popup) return log::error("popup == {}", (void*)popup);
 					auto object = typeinfo_cast<EffectGameObject*>(aa.data());
 					if (!object) return log::error("object == {} ({})", object, aa);
 					auto data = typeinfo_cast<CCNode*>(object->getUserObject("data"_spr));
@@ -814,8 +814,8 @@ class $modify(MenuItemGameObject, EffectGameObject) {
 				queueInMainThread(
 					[a = Ref(a), aa = Ref(aa)] {
 						if (!CCScene::get()) return log::error("CCScene::get() == {}", CCScene::get());
-						auto popup = CCScene::get()->getChildByType<SetupCollisionStateTriggerPopup>(0);
-						if (!popup) return log::error("popup == {}", popup);
+						auto popup = findChildByClassName<SetupCollisionStateTriggerPopup>(CCScene::get(), "SetupCollisionStateTriggerPopup");
+						if (!popup) return log::error("popup == {}", (void*)popup);
 						auto object = typeinfo_cast<EffectGameObject*>(aa.data());
 						if (!object) return log::error("object == {} ({})", object, aa);
 						setupMenuItemPopup(a, object, popup);
@@ -987,6 +987,7 @@ class $modify(EventsExt, GJBaseGameLayer) {
 	}
 };
 
+#ifndef GEODE_IS_IOS // SelectEventLayer::addToggle/init have no binding address on iOS
 #include <Geode/modify/SelectEventLayer.hpp>
 class $modify(SelectEventLayerKeysExt, SelectEventLayer) {
 	void addToggle(int id, std::string info) {
@@ -1063,7 +1064,7 @@ class $modify(SelectEventLayerKeysExt, SelectEventLayer) {
 		return true;
 	}
 };
-
+#endif
 
 #include <Geode/modify/LevelEditorLayer.hpp>
 class $modify(LevelEditorLayerExt, LevelEditorLayer) {
@@ -1088,6 +1089,7 @@ class $modify(GJBaseGameLayerExt, GJBaseGameLayer) {
 
 #include <Geode/modify/PlayerObject.hpp>
 class $modify(PlayerObjectExt, PlayerObject) {
+#ifndef GEODE_IS_IOS // PlayerObject::updateCollide has no binding address on iOS
 	void updateCollide(PlayerCollisionDirection direction, GameObject * object) {
 		PlayerObject::updateCollide(direction, object);
 		if (auto a = m_gameLayer) a->gameEventTriggered(
@@ -1095,6 +1097,7 @@ class $modify(PlayerObjectExt, PlayerObject) {
 			0, 1 + a->m_player2 == this
 		);
 	};
+#endif
 	//bool collidedWithObject(float dt, GameObject* object, cocos2d::CCRect rect, bool skipCheck) {};
 	bool init(int p0, int p1, GJBaseGameLayer * p2, cocos2d::CCLayer * p3, bool p4) {
 		if (!PlayerObject::init(p0, p1, p2, p3, p4)) return false;
