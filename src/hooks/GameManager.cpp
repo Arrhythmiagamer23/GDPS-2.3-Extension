@@ -24,7 +24,7 @@ class $modify(MyGameManager, GameManager) {
         }
     }
 
-    void loadBackgroundAsync(int index)
+    bool loadBackgroundAsync(int index)
     {
         int bgID = index;
         if (bgID <= 0) bgID = 1;
@@ -45,7 +45,7 @@ class $modify(MyGameManager, GameManager) {
         }
     }
 
-    void finishedLoadingBGAsync(cocos2d::CCObject* obj)
+     finishedLoadingBGAsync(cocos2d::CCObject* obj)
     {
         m_loadingBG = false;
     
@@ -67,7 +67,7 @@ class $modify(MyGameManager, GameManager) {
         }
     }
 
-    void loadGround(int index)
+     loadGround(int index)
     {
         int groundID = index;
         if (groundID <= 0) groundID = 1;
@@ -100,7 +100,7 @@ class $modify(MyGameManager, GameManager) {
         }
     }
 
-    void loadFont(int index)
+    bool loadFont(int index)
     {
         int fontID = index;
         if (fontID > 72) fontID = 72;
@@ -158,7 +158,7 @@ class $modify(MyGameManager, GameManager) {
         return "bigFont.png";
     }
 
-    void loadMiddleground(int index)
+    bool loadMiddleground(int index)
     {
         int mgID = index;
         if (mgID > 6) mgID = 6;
@@ -188,7 +188,7 @@ class $modify(MyGameManager, GameManager) {
         }
     }
 
-    void loadMiddlegroundAsync(int index)
+    bool loadMiddlegroundAsync(int index)
     {
         int mgID = index;
         if (mgID <= 0) mgID = 1;
@@ -220,7 +220,7 @@ class $modify(MyGameManager, GameManager) {
         }
     }
 
-    void finishedLoadingMGAsync1(cocos2d::CCObject* obj)
+    bool finishedLoadingMGAsync1(cocos2d::CCObject* obj)
     {
         m_finishedLoadingMG1 = true;
         if (m_finishedLoadingMG2)
@@ -229,7 +229,7 @@ class $modify(MyGameManager, GameManager) {
         }
     }
 
-    void finishedLoadingMGAsync2(cocos2d::CCObject* obj)
+    bool finishedLoadingMGAsync2(cocos2d::CCObject* obj)
     {
         m_finishedLoadingMG2 = true;
         if (m_finishedLoadingMG1)
@@ -238,7 +238,7 @@ class $modify(MyGameManager, GameManager) {
         }
     }
 
-    void finishedLoadingMGAsync(int index)
+    bool finishedLoadingMGAsync(int index)
     {
         m_loadingG1 = false;
     
@@ -292,7 +292,7 @@ class $modify(MyGameManager, GameManager) {
         return str->getCString();
     }
 
-    void loadGroundAsync(int index)
+    bool loadGroundAsync(int index)
     {
         int groundID = index;
         if (groundID <= 0) groundID = 1;
