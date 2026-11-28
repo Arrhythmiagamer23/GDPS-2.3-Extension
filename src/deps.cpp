@@ -51,7 +51,7 @@ class $modify(NodeVisitController, CCNode) {
 		if (Ref node = typeinfo_cast<GJListLayer*>(this)) {
 			if (node->getOpacity() == 180) node->setOpacity(255);// list-bg
 		}
-		if (Ref<SetupTriggerPopup> a = typeinfo_cast<UIOptionsLayer*>(this); a = a ? a : typeinfo_cast<UIPOptionsLayer*>(this)) {
+		if (Ref<SetupTriggerPopup> a = typeinfo_cast<UIOptionsLayer*>(this); (a = a ? a : typeinfo_cast<UIPOptionsLayer*>(this))) {
 			a->setOpacity(160);
 			a->setColor(ccBLACK);
 		}
