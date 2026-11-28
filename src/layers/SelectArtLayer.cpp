@@ -26,7 +26,7 @@ class $modify(MySelectArtLayer, SelectArtLayer) {
             fields->m_maxArt = 191;
             fields->m_itemsPerPage = 18; // 6x3 grid
         } else if (type == SelectArtType::Ground) {
-            fields->m_maxArt = 41;
+            fields->m_maxArt = 42;
             fields->m_itemsPerPage = 15; // 5x3 grid
         } else if (type == SelectArtType::Middleground) {
             fields->m_maxArt = 6;
