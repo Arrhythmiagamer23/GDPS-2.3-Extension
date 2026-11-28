@@ -71,7 +71,7 @@ class $modify(MyGameManager, GameManager) {
     {
         int groundID = index;
         if (groundID <= 0) groundID = 1;
-        else if (groundID > 41) groundID = 41;
+        else if (groundID > 42) groundID = 42;
     
         if (groundID != m_loadedGroundID)
         {
@@ -274,7 +274,7 @@ class $modify(MyGameManager, GameManager) {
     {
         int groundID = index;
         if (groundID <= 0) groundID = 1;
-        else if (groundID > 41) groundID = 41;
+        else if (groundID > 42) groundID = 42;
     
         loadGround(groundID);
         cocos2d::CCString* str = cocos2d::CCString::createWithFormat("groundSquare_%03d_001.png", groundID);
@@ -296,7 +296,7 @@ class $modify(MyGameManager, GameManager) {
     {
         int groundID = index;
         if (groundID <= 0) groundID = 1;
-        else if (groundID > 41) groundID = 41;
+        else if (groundID > 42) groundID = 42;
     
         if (!m_loadingG && groundID != m_loadedGroundID)
         {
