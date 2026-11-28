@@ -1,5 +1,5 @@
 # v3.0.0 - Approach to 2.209 (latest)
-Now with more backgrounds, grounds & middlegrounds and also fixed soul special skin and ported the mod to 2.2091! (new fonts coming soon!) 
+Now with more backgrounds, grounds & middlegrounds, new objects and also fixed soul special skin and ported the mod to 2.2091! (new fonts coming soon!) 
 
 # v2.9.2 - Hearts, Lo-Fi and Music to Relax with. (Previous Update)
 Added Soul Special Skin and Song and Artist Names adapted from DeltaDash mod.
