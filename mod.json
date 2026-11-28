@@ -9,7 +9,7 @@
 	},
 	"id": "roadhogstudios.reminafeatures",
 	"name": "2point3 Features",
-	"version": "v2.9.3",
+	"version": "v3.0.0",
 	"developers": [ "lil2kki", "Arrhythmiagamer23" ],
 	"description": "https://remina.ps.fhgdps.com/",
 	"links": {
@@ -65,6 +65,11 @@
 				"resources/deltarune/*.png"
 			]
 		}
+	},
+	"api": {
+		"include": [
+			"resources/**/**/*.*"
+		]
 	},
 	"settings": {
 		"redir request urls": {
