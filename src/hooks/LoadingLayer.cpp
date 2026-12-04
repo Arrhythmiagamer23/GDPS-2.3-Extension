@@ -4,12 +4,12 @@ using namespace geode::prelude;
 
 class $modify(LoadingLayer) {
     bool init(bool a1) {
-        std::filesystem::path zipFilePath = Mod::get()->getResourcesDir() / "RandomPortals.zip";
-        std::filesystem::path unzipDir = Mod::get()->getResourcesDir() / "RandomPortals";
+        auto zipFilePath = Mod::get()->getResourcesDir() / "RandomPortals.zip";
+        auto unzipDir = Mod::get()->getResourcesDir() / "RandomPortals";
 
-        geode::utils::file::Unzip::intoDir(zipFilePath, unzipDir);
+        (void)geode::utils::file::Unzip::intoDir(zipFilePath, unzipDir);
 
-        auto unzipDirStr = geode::utils::string::pathToString(unzipDir);
+        std::string unzipDirStr = std::string(unzipDir.string());
 
         CCFileUtils::get()->addTexturePack(CCTexturePack{
             .m_id = this->getID(),
