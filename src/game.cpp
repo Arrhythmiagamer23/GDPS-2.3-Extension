@@ -414,7 +414,7 @@ inline void SetupObjects() {
 			if (!game) return;
 			if (auto a = game->m_uiLayer) a->togglePlatformerMode(false);
 			if (auto a = game->m_player1) a->togglePlatformerMode(false);
-			if (auto a = game->m_player2) a->togglePlatformerMode(false)
+			if (auto a = game->m_player2) a->togglePlatformerMode(false);
 		}
 	)->customSetup([](auto a) { a->m_addToNodeContainer = true; })->registerMe();
 
@@ -425,7 +425,7 @@ inline void SetupObjects() {
 			if (!game) return;
 			if (auto a = game->m_uiLayer) a->togglePlatformerMode(true);
 			if (auto a = game->m_player1) a->togglePlatformerMode(true);
-			if (auto a = game->m_player2) a->togglePlatformerMode(true)
+			if (auto a = game->m_player2) a->togglePlatformerMode(true);
 		}
 	)->customSetup([](auto a) { a->m_addToNodeContainer = true; })->registerMe();
 
