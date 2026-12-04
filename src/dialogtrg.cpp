@@ -1,7 +1,15 @@
 #include <.hpp>
 
-#include <roadhogstudios.game-objects-factory/include/main.hpp>
-#include <roadhogstudios.game-objects-factory/include/impl.hpp>
+#if __has_include(roadhogstudios.game-objects-factory-extended/main.hpp>)
+#include <roadhogstudios.game-objects-factory-extended/main.hpp>
+#else
+#include <roadhogstudios.game-objects-factory-extended/include/main.hpp>
+#endif
+#if __has_include(<roadhogstudios.game-objects-factory-extended/impl.hpp>)
+#include <roadhogstudios.game-objects-factory-extended/impl.hpp>
+#else
+#include <roadhogstudios.game-objects-factory-extended/include/impl.hpp>
+#endif
 
 // DIALOGUE TRIGGER EXTENSIONS
 
@@ -279,7 +287,6 @@ class $modify(DialogTrigger, DialogLayer) {
 
 					auto input = TextInput::create(422.f, "Dialog data string...", "chatFont.fnt");
 					input->setFilter(" !\"#$ * &'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~");
-					input->getInputNode()->m_allowedChars = " !\"#$ * &'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~";
 					input->getInputNode()->m_textLabel->setWidth(input->getContentWidth() - 28.f);
 					input->setString(data->getID());
 					input->setPositionY(174.000f);
