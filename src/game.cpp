@@ -8,8 +8,16 @@ using namespace geode::prelude;
 
 #include <regex>
 
+#if __has_include(<roadhogstudios.game-objects-factory-extended/main.hpp>)
+#include <roadhogstudios.game-objects-factory-extended/main.hpp>
+#else
 #include <roadhogstudios.game-objects-factory-extended/include/main.hpp>
+#endif
+#if __has_include(<roadhogstudios.game-objects-factory-extended/impl.hpp>)
+#include <roadhogstudios.game-objects-factory-extended/impl.hpp>
+#else
 #include <roadhogstudios.game-objects-factory-extended/include/impl.hpp>
+#endif
 
 void SetupObjects();
 $on_mod(Loaded) { SetupObjects(); }
@@ -85,7 +93,7 @@ inline void SetupObjects() {
 
 	static GameObjectsFactory::GameObjectConfig* svcondtrigger = GameObjectsFactory::createTriggerConfig(
 		UNIQ_ID("pd-sv-cond-toggle"), "edit_eItemCompBtn_001.png",
-		[](EffectGameObject* object, GJBaseGameLayer* game, int p0, ::vector<int> const* p1) {
+		[](EffectGameObject* object, GJBaseGameLayer* game, int p0, std::vector<int> const* p1) {
 			if (!object) return;
 			if (!game) return;
 
@@ -129,7 +137,6 @@ inline void SetupObjects() {
 
 					auto input = TextInput::create(228.700f, "asd:=true (key:[!][=,<,>,*][value])\nset:key:value (setups value)", "chatFont.fnt");
 					input->setFilter(" !\"#$ * &'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~");
-					input->getInputNode()->m_allowedChars = " !\"#$ * &'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~";
 					if (!data->getID().empty()) input->setString(data->getID());
 					input->setPositionY(76.000);
 					input->setCallback(
@@ -374,7 +381,6 @@ inline void SetupObjects() {
 
 			auto input = TextInput::create(312.f, "", "chatFont.fnt");
 			input->setFilter(" !\"#$ % &'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~");
-			input->getInputNode()->m_allowedChars = " !\"#$ % &'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~";
 			input->setString(trigger->m_particleString.c_str());
 			input->setPositionY(55.000f);
 			input->setCallback(
@@ -1812,7 +1818,6 @@ inline void SetupObjects() {
 
 			auto input = TextInput::create(312.f, "fragment-shader.txt link", "chatFont.fnt");
 			input->setFilter(" !\"#$ % &'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~");
-			input->getInputNode()->m_allowedChars = " !\"#$ % &'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~";
 			input->setString(trigger->m_particleString.c_str());
 			input->setPositionY(55.000f);
 			input->setCallback(
@@ -1954,7 +1959,6 @@ class $modify(MenuItemGameObject, EffectGameObject) {
 		//activate
 		auto activate = TextInput::create(52.f, "ID");
 		activate->setFilter("0123456789");
-		activate->getInputNode()->m_allowedChars = "0123456789";
 		activate->setString(utils::numToString(data->get("activate").asInt().unwrapOr(0)));
 		activate->setPositionY(95.000f);
 		activate->setCallback(
@@ -1965,12 +1969,11 @@ class $modify(MenuItemGameObject, EffectGameObject) {
 		menu->addChild(activate);
 		auto activateLabel = CCLabelBMFont::create("Activate:\n \n \n \n ", "goldFont.fnt");
 		activateLabel->setScale(0.5f);
-		activate->getInputNode()->addChild(activateLabel);
+		activate->addChild(activateLabel);
 
 		//selected
 		auto selected = TextInput::create(54.f, "ID");
 		selected->setFilter("0123456789");
-		selected->getInputNode()->m_allowedChars = "0123456789";
 		selected->setString(utils::numToString(data->get("selected").asInt().unwrapOr(0)));
 		selected->setPosition(-95.000f, 77.f);
 		selected->setCallback(
@@ -1981,12 +1984,11 @@ class $modify(MenuItemGameObject, EffectGameObject) {
 		menu->addChild(selected);
 		auto selectedLabel = CCLabelBMFont::create("Selected:\n \n \n \n ", "goldFont.fnt");
 		selectedLabel->setScale(0.5f);
-		selected->getInputNode()->addChild(selectedLabel);
+		selected->addChild(selectedLabel);
 
 		//unselected
 		auto unselected = TextInput::create(48.f, "ID");
 		unselected->setFilter("0123456789");
-		unselected->getInputNode()->m_allowedChars = "0123456789";
 		unselected->setString(utils::numToString(data->get("unselected").asInt().unwrapOr(0)));
 		unselected->setPosition(95.000f, 77.f);
 		unselected->setCallback(
@@ -1997,7 +1999,7 @@ class $modify(MenuItemGameObject, EffectGameObject) {
 		menu->addChild(unselected);
 		auto unselectedLabel = CCLabelBMFont::create("Unselected:\n \n \n \n ", "goldFont.fnt");
 		unselectedLabel->setScale(0.5f);
-		unselected->getInputNode()->addChild(unselectedLabel);
+		unselected->addChild(unselectedLabel);
 	}
 
 	static void setup() {
