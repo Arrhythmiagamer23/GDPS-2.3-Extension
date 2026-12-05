@@ -15,9 +15,7 @@
 #include <Geode/binding/GJSpecialColorSelect.hpp>
 #include <Geode/utils/cocos.hpp>
 #include <Geode/utils/ranges.hpp>
-#include <Geode/utils/Warn.hpp>
 #include <utils/NextFreeOffsetInput.hpp>
-
 using namespace geode::prelude;
 
 static std::string shortTextForColorIdx(int channel) {
@@ -97,7 +95,7 @@ class $modify(NewColorSelect, CustomizeObjectLayer) {
     };
 
     static size_t getChannelsOnPage() {
-        if (Mod::get()->template getSettingValue<bool>("larger-color-menu")) {
+        if Mod::get()->getSettingValue<bool>("larger-color-menu")) {
             return 20;
         }
         else {
@@ -106,7 +104,7 @@ class $modify(NewColorSelect, CustomizeObjectLayer) {
     }
 
     static size_t getRecentColorCount() {
-        if (Mod::get()->template getSettingValue<bool>("larger-color-menu")) {
+        if (Mod::get()->getSettingValue<bool>("larger-color-menu")) {
             return 4;
         }
         else {
@@ -115,7 +113,7 @@ class $modify(NewColorSelect, CustomizeObjectLayer) {
     }
 
     static auto getSpecialChannelOrder() {
-        if (Mod::get()->template getSettingValue<bool>("larger-color-menu")) {
+        if (Mod::get()->getSettingValue<bool>("larger-color-menu")) {
             return SPECIAL_CHANNEL_ORDER_LARGE;
         }
         else {
@@ -223,7 +221,7 @@ class $modify(NewColorSelect, CustomizeObjectLayer) {
 
     $override
     void onSelectColor(CCObject* sender) {
-        if (!Mod::get()->template getSettingValue<bool>("new-color-menu")) {
+        if (!Mod::get()->getSettingValue<bool>("new-color-menu")) {
             return CustomizeObjectLayer::onSelectColor(sender);
         }
         
@@ -263,7 +261,7 @@ class $modify(NewColorSelect, CustomizeObjectLayer) {
 
     $override
     void highlightSelected(ButtonSprite* sprite) {
-        if (!Mod::get()->template getSettingValue<bool>("new-color-menu")) {
+        if (!Mod::get()->getSettingValue<bool>("new-color-menu")) {
             return CustomizeObjectLayer::highlightSelected(sprite);
         }
         auto selected = this->getActiveMode(true);
@@ -274,7 +272,7 @@ class $modify(NewColorSelect, CustomizeObjectLayer) {
 
     $override
     void updateColorSprite() {
-        if (!Mod::get()->template getSettingValue<bool>("new-color-menu")) {
+        if (!Mod::get()->getSettingValue<bool>("new-color-menu")) {
             return CustomizeObjectLayer::updateColorSprite();
         }
         CustomizeObjectLayer::updateColorSprite();
@@ -283,7 +281,7 @@ class $modify(NewColorSelect, CustomizeObjectLayer) {
 
     $override
     void updateCustomColorLabels() {
-        if (!Mod::get()->template getSettingValue<bool>("new-color-menu")) {
+        if (!Mod::get()->getSettingValue<bool>("new-color-menu")) {
             return CustomizeObjectLayer::updateCustomColorLabels();
         }
         // prevent textChanged from firing
@@ -296,7 +294,7 @@ class $modify(NewColorSelect, CustomizeObjectLayer) {
 
     $override
     void onUpdateCustomColor(CCObject* sender) {
-        if (!Mod::get()->template getSettingValue<bool>("new-color-menu")) {
+        if (!Mod::get()->getSettingValue<bool>("new-color-menu")) {
             return CustomizeObjectLayer::onUpdateCustomColor(sender);
         }
         auto order = getSpecialChannelOrder();
@@ -373,7 +371,7 @@ class $modify(NewColorSelect, CustomizeObjectLayer) {
 
     $override
     void textChanged(CCTextInputNode* input) {
-        if (!Mod::get()->template getSettingValue<bool>("new-color-menu")) {
+        if (!Mod::get()->getSettingValue<bool>("new-color-menu")) {
             return CustomizeObjectLayer::textChanged(input);
         }
         CustomizeObjectLayer::textChanged(input);
@@ -382,13 +380,13 @@ class $modify(NewColorSelect, CustomizeObjectLayer) {
     }
 
     void saveColors() {
-        if (!Mod::get()->template getSettingValue<bool>("new-color-menu")) {
+        if (!Mod::get()->getSettingValue<bool>("new-color-menu")) {
             return;
         }
         // add selected color to recent list if it's not there and it's not 0
         if (
             m_fields->modified && m_customColorChannel != 0 &&
-            !ranges::contains(RECENT_COLOR_IDS, m_customColorChannel)
+            std::find(RECENT_COLOR_IDS.begin(), RECENT_COLOR_IDS.end(), m_customColorChannel) == RECENT_COLOR_IDS.end()
         ) {
             std::rotate(
                 RECENT_COLOR_IDS.begin(),
@@ -452,14 +450,14 @@ class $modify(NewColorSelect, CustomizeObjectLayer) {
         if (!CustomizeObjectLayer::init(obj, objs))
             return false;
         
-        if (!Mod::get()->template getSettingValue<bool>("new-color-menu")) {
+        if (!Mod::get()->getSettingValue<bool>("new-color-menu")) {
             return true;
         }
 
         m_fields->m_layer = this;
 
         auto winSize = CCDirector::get()->getWinSize();
-        auto largeBtns = Mod::get()->template getSettingValue<bool>("larger-color-menu");
+        auto largeBtns = Mod::get()->getSettingValue<bool>("larger-color-menu");
 
         // move the browse and copy paste menus to be inline with the popup because 
         // i will actually get diarrhea if they stay the way they are in vanilla
