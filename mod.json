@@ -17,11 +17,11 @@
 	},
 	"dependencies": {
 		"geode.node-ids": {
-			"version": ">=v1.23.3",
+			"version": ">=1.24.1",
 			"required": false
 		},
 		"prevter.imageplus": {
-			"version": ">=v1.0.3",
+			"version": ">=v1.2.3",
 			"required": false
 		},
 		"uproxide.happy_textures": {
@@ -29,11 +29,11 @@
 			"required": false
 		},
 		"iandyhd3.infinite_inputs": {
-			"version": ">=v1.0.0",
+			"version": ">=v2.0.1",
 			"required": false
 		},
 		"cvolton.misc_bugfixes": {
-			"version": ">=v1.0.0",
+			"version": ">=v1.12.0",
 			"required": false
 		},
 		"roadhogstudios.game-objects-factory-extended": {
