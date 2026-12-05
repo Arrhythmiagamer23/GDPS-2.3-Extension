@@ -15,7 +15,7 @@
 #include <Geode/binding/GJSpecialColorSelect.hpp>
 #include <Geode/utils/cocos.hpp>
 #include <Geode/utils/ranges.hpp>
-#include <utils/Warn.hpp>
+#include <Geode/utils/Warn.hpp>
 #include <utils/NextFreeOffsetInput.hpp>
 
 using namespace geode::prelude;
