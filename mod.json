@@ -38,11 +38,11 @@
 		},
 		"roadhogstudios.game-objects-factory-extended": {
 			"version": ">=v1.9.3",
-			"required": true
+			"required": false
 		},
 		"raydeeux.pages_api": { 
 			"version": ">=v1.4.17",
-			"required": true
+			"required": false
 		}
 	},
 	"resources": {
