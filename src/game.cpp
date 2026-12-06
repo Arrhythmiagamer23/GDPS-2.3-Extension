@@ -8,8 +8,8 @@ using namespace geode::prelude;
 
 #include <regex>
 
-#include <roadhogstudios.game-objects-factory-extended/include/main.hpp>
-#include <roadhogstudios.game-objects-factory-extended/include/impl.hpp>
+#include <roadhogstudios.game-objects-factory-extended/main.hpp>
+#include <roadhogstudios.game-objects-factory-extended/impl.hpp>
 
 void SetupObjects();
 $on_mod(Loaded) { SetupObjects(); }
