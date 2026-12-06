@@ -1,7 +1,7 @@
 #include <thebase.hpp>
 
-#include <roadhogstudios.game-objects-factory-extended/include/main.hpp>
-#include <roadhogstudios.game-objects-factory-extended/include/impl.hpp>
+#include <roadhogstudios.game-objects-factory-extended/main.hpp>
+#include <roadhogstudios.game-objects-factory-extended/impl.hpp>
 
 // DIALOGUE TRIGGER EXTENSIONS
 
