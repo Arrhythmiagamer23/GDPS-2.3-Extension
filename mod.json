@@ -153,23 +153,6 @@
 			"description": "This section contains settings from DeltaDash for this mod. adapted from DeltaDash from saritahhh. \n\nNot everything is implemented yet, but the main features are coming soon. \n\nThis section is still a work in progress, so expect more features to be added in the future.",
 			"type": "title"
 		},
-		"bettercolor-title": {
-			"type": "title",
-			"name": "BetterEdit's Color Settings",
-			"description": "Ported from BetterEdit, this section contains settings for the mod's color features."
-		},
-		"new-color-menu": {
-			"type": "bool",
-			"name": "New Color Menu",
-			"description": "Brings back your memories of BetterEdit.",
-			"default": true
-		},
-		"larger-color-menu": {
-			"type": "bool",
-			"name": "Larger Color Menu",
-			"description": "Makes the color menu larger and more detailed.",
-			"default": false
-		},
 		"soul-title": {
 			"type": "title",
 			"name": "Soul Mode Settings",
