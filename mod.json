@@ -60,16 +60,8 @@
 		"spritesheets": {
 			"spritesheet": [
 				"assets/frames/**/**/*.png"
-			],
-			"DeltaruneSheet": [
-				"resources/deltarune/*.png"
 			]
 		}
-	},
-	"api": {
-		"include": [
-			"resources/**/**/*.*"
-		]
 	},
 	"settings": {
 		"redir request urls": {
@@ -198,6 +190,24 @@
 			"description": "Shows the Artist's name in the Song label, like: 'Artist - Song Name' instead of only showing the Song's name.",
 			"default": true,
 			"enable-if": "enable-songlabel"
+		},
+		"new-color-menu": {
+			"type": "bool",
+			"default": true,
+			"name": "New Color Menu",
+			"description": "Changes the object color selection menu to show more channels aswell as previews for colors and special colors"
+		},
+		"larger-color-menu": {
+			"type": "bool",
+			"default": {
+				"win": false,
+				"mac": false,
+				"android": true,
+				"ios": true
+			},
+			"name": "Larger Color Menu",
+			"description": "If you're using the <cr>New Color Menu</c>, this makes the color channel buttons a bit larger",
+			"enable-if": "new-color-menu"
 		}
 	}
 }

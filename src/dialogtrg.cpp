@@ -33,16 +33,16 @@ class $modify(DialogTextAreaExt, TextArea) {
 	static inline auto ForceWidth = 0.f;
 	static TextArea* create(
 		std::string str, char const* font, float scale,
-		float width, cocos2d::CCPoint anchor, float lineHeight, bool disableColor
+		float width, cocos2d::CCPoint anchor, float lineHeight, bool disableColor, int maxEmoji
 	) {
-		return TextArea::create(str, font, scale, ForceWidth ? ForceWidth : width, anchor, lineHeight, disableColor);
+		return TextArea::create(str, font, scale, ForceWidth ? ForceWidth : width, anchor, lineHeight, disableColor, maxEmoji);
 	};
 };
 
 #include <Geode/modify/DialogLayer.hpp>
 class $modify(DialogTrigger, DialogLayer) {
 
-	class Delegate : public Dialostdelegate, public CCNode {
+	class Delegate : public DialogDelegate, public CCNode {
 	public:
 		inline static Delegate* s_pForNextDialogLayer;
 		CREATE_FUNC(Delegate);
@@ -279,7 +279,6 @@ class $modify(DialogTrigger, DialogLayer) {
 
 					auto input = TextInput::create(422.f, "Dialog data string...", "chatFont.fnt");
 					input->setFilter(" !\"#$ * &'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~");
-					input->getInputNode()->m_textLabel->setWidth(input->getContentWidth() - 28.f);
 					input->setString(data->getID());
 					input->setPositionY(174.000f);
 					input->getBGSprite()->setContentHeight(350.000f);

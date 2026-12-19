@@ -3,6 +3,7 @@
 using namespace geode::prelude;
 
 #include <Geode/modify/GameManager.hpp>
+#include <Geode/binding/PlayerObject.hpp>
 
 #include <thebase.hpp>
 
@@ -2130,12 +2131,21 @@ class $modify(UILayerKeysExt, UILayer) {
 		this->schedule(schedule_selector(UILayerKeysExt::customUpdate));
 		return true;
 	};
-	void handleKeypress(cocos2d::enumKeyCodes key, bool p1, double timestamp) {
-		UILayer::handleKeypress(key, p1, timestamp);
+};
 
-		auto eventID = 120000 + (int)key;
-		m_gameLayer->gameEventTriggered((GJGameEvent)eventID, 0, 0);
-		m_gameLayer->gameEventTriggered((GJGameEvent)eventID, 0, 1 + !p1);
+#include <Geode/modify/CCKeyboardDispatcher.hpp>
+class $modify(KeyEventsDispatcherExt, cocos2d::CCKeyboardDispatcher) {
+	bool dispatchKeyboardMSG(cocos2d::enumKeyCodes key, bool down, bool repeat, double timestamp) {
+		auto ret = CCKeyboardDispatcher::dispatchKeyboardMSG(key, down, repeat, timestamp);
+		if (repeat) return ret;
+		if (auto pl = PlayLayer::get()) {
+			if (pl->m_uiLayer && pl->m_uiLayer->isVisible()) {
+				auto eventID = 120000 + (int)key;
+				pl->gameEventTriggered((GJGameEvent)eventID, 0, 0);
+				pl->gameEventTriggered((GJGameEvent)eventID, 0, 1 + !down);
+			}
+		}
+		return ret;
 	}
 };
 
@@ -2241,7 +2251,6 @@ class $modify(SelectEventLayerKeysExt, SelectEventLayer) {
 	}
 };
 
-
 #include <Geode/modify/LevelEditorLayer.hpp>
 class $modify(LevelEditorLayerExt, LevelEditorLayer) {
 	void onPlaytest() {
@@ -2303,7 +2312,6 @@ class $modify(PlayerObjectExt, PlayerObject) {
 	}
 };
 
-
 #include <Geode/modify/EffectGameObject.hpp>
 class $modify(EffectGameObjectExt, EffectGameObject) {
 	void customSetup() {
@@ -2331,6 +2339,7 @@ class $modify(EffectGameObjectExt, EffectGameObject) {
 		EffectGameObject::triggerObject(p0, p1, p2);
 	}
 };
+
 
 #include <Geode/modify/CustomizeObjectLayer.hpp>
 class $modify(CustomizeObjectLayerExt, CustomizeObjectLayer) {

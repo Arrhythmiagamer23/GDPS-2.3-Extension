@@ -15,7 +15,8 @@ BootDark: Final Dash Orb Object Sprites.<br>
 OmegaFalcon: Spider Dash Orb Sprite.<br>
 iArtie: Random Portals Mod stuff.<br>
 Asterveila: DeltaDash Stuff Adapted (Not all of them).<br>
-Hjfod: BetterEdit color selector porting.
+Hjfod: BetterEdit color selector port.<br>
+Bao123: Orange Pad Sprites.
 
 
 ## Why is it not in the geode index?
