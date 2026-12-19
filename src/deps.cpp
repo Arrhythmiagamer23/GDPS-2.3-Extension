@@ -1,7 +1,7 @@
 #include <Geode/Geode.hpp>
 using namespace geode::prelude;
 
-#include <thebase.hpp>
+#include <giveitaname.hpp>
 
 #include <Geode/modify/CCString.hpp>
 class $modify(CCStringNilCallFix, CCString) {
@@ -38,7 +38,7 @@ class $modify(CCSpriteFrameCache) {
 			content = string::replace(content, "..", "/");
 			content = string::replace(content, std::string(Mod::get()->getID()) + "/", "");
 			file::writeStringSafe(std::string(path), content).isOk();
-			//remove sprite thingy
+			//fuuuck
 			removeSpriteFramesFromFile(plist);
 		}
 		CCSpriteFrameCache::addSpriteFramesWithFile(plist);
@@ -51,7 +51,7 @@ class $modify(NodeVisitController, CCNode) {
 		if (Ref node = typeinfo_cast<GJListLayer*>(this)) {
 			if (node->getOpacity() == 180) node->setOpacity(255);// list-bg
 		}
-		if (Ref<SetupTriggerPopup> a = typeinfo_cast<UIOptionsLayer*>(this); a = a ? a : typeinfo_cast<UIPOptionsLayer*>(this)) {
+		if (Ref<SetupTriggerPopup> a = typeinfo_cast<UIOptionsLayer*>(this); (a = a ? a : typeinfo_cast<UIPOptionsLayer*>(this))) {
 			a->setOpacity(160);
 			a->setColor(ccBLACK);
 		}
