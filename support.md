@@ -17,7 +17,7 @@ iArtie: Random Portals Mod stuff ported and turned into a custom object feature.
 Asterveila: DeltaDash Stuff Adapted (Not all of them).
 Hjfod: BetterEdit color selector port.
 Bao123: Orange Pad Sprites.
-tbz-root: RusDash's Dialogue Trigger and Player Scale Trigger features.
+tbz-root: RusDash's Player Scale Trigger.
 
 
 ## Why is it not in the geode index?
