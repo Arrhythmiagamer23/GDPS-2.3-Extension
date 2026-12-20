@@ -16,7 +16,8 @@ OmegaFalcon: Spider Dash Orb Sprite.<br>
 iArtie: Random Portals Mod stuff.<br>
 Asterveila: DeltaDash Stuff Adapted (Not all of them).<br>
 Hjfod: BetterEdit color selector port.<br>
-Bao123: Orange Pad Sprites.
+Bao123: Orange Pad Sprites.<br>
+tbz-root: RusDash's Dialogue Trigger and Player Scale Trigger features.
 
 
 ## Why is it not in the geode index?

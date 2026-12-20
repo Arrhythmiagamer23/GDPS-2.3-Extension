@@ -1,7 +1,10 @@
-# v3.0.0 - Approach to 2.209 (latest)
+# v3.1.0 - Advanced Dialogue and Upscaled Antics (latest)
+The Advanced Dialogue Trigger and the Player Scale Trigger are finally here as available features for 2.3! Now with Portraits and customs.
+
+# v3.0.0 - Approach to 2.209 (Previous Update)
 The 2.2091 release for 2.3 Features is here! Your memories of betterEdit's Better Color Selector... Once left behind, now a ultimate purpose for the editor! Now with new symbol objects and also fixed soul special skin and ported the mod to 2.2091! And the sprite library is broken for now, please stay tuned.
 
-# v2.9.2 - Hearts, Lo-Fi and Music to Relax with. (Previous Update)
+# v2.9.2 - Hearts, Lo-Fi and Music to Relax with.
 Added Soul Special Skin and Song and Artist Names adapted from DeltaDash mod.
 
 # v2.9.1 - The Mistake that was meant to be fixed
