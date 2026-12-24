@@ -369,7 +369,7 @@ inline void SetupObjects() {
 					"<cg>mod:{id}</c> to link to another Geode mod." "\n"
 					"Or a external link from the internet." "\n"
 					"But, the one rule you should follow for safety for everyone," "\n"
-					"<cr>Don't put links to Viruses or Pornhub or anything that is bad.</c>";
+					"<cr>Don't put links that contained NSFW or Viruses.</c>";
 			}
 
 			auto input = TextInput::create(312.f, "", "chatFont.fnt");
@@ -406,8 +406,8 @@ inline void SetupObjects() {
 		{
 			if (!game) return;
 			if (auto a = game->m_uiLayer) a->togglePlatformerMode(false);
-			if (auto a = game->m_player1) a->togglePlatformerMode(false);
-			if (auto a = game->m_player2) a->togglePlatformerMode(false);
+			if (auto a = game->m_player1) a->m_isPlatformer = false;
+			if (auto a = game->m_player2) a->m_isPlatformer = false;
 		}
 	)->customSetup([](auto a) { a->m_addToNodeContainer = true; })->registerMe();
 
@@ -417,8 +417,8 @@ inline void SetupObjects() {
 		{
 			if (!game) return;
 			if (auto a = game->m_uiLayer) a->togglePlatformerMode(true);
-			if (auto a = game->m_player1) a->togglePlatformerMode(true);
-			if (auto a = game->m_player2) a->togglePlatformerMode(true);
+			if (auto a = game->m_player1) a->m_isPlatformer = true;
+			if (auto a = game->m_player2) a->m_isPlatformer = true;
 		}
 	)->customSetup([](auto a) { a->m_addToNodeContainer = true; })->registerMe();
 
@@ -2120,6 +2120,7 @@ class $modify(MenuItemGameObject, EffectGameObject) {
 
 };
 
+
 #include <Geode/modify/UILayer.hpp>
 class $modify(UILayerKeysExt, UILayer) {
 	void customUpdate(float) {
@@ -2130,7 +2131,7 @@ class $modify(UILayerKeysExt, UILayer) {
 		if (!UILayer::init(p0)) return false;
 		this->schedule(schedule_selector(UILayerKeysExt::customUpdate));
 		return true;
-	};
+	}
 };
 
 #include <Geode/modify/CCKeyboardDispatcher.hpp>

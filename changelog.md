@@ -1,7 +1,10 @@
-# v3.1.0 - Upscaled Antics (latest)
+# v3.2.0 - The Advanced Dialog Update (Latest)
+The Advaced Dialog Trigger is Finally Here! You can now make good high-effort dialogue in levels.
+
+# v3.1.0 - Upscaled Antics (Previous Update)
 The Player Scale Trigger is finally here as available features for 2.3! You can now make custom size modes.
 
-# v3.0.0 - Approach to 2.209 (Previous Update)
+# v3.0.0 - Approach to 2.209
 The 2.2091 release for 2.3 Features is here! Your memories of betterEdit's Better Color Selector... Once left behind, now a ultimate purpose for the editor! Now with new symbol objects and also fixed soul special skin and ported the mod to 2.2091! And the sprite library is broken for now, please stay tuned.
 
 # v2.9.2 - Hearts, Lo-Fi and Music to Relax with.
